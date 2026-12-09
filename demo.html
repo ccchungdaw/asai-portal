@@ -130,6 +130,8 @@
       width: 32px; height: 32px; border-radius: 50%; font-size: 1.2rem; color: var(--ink-soft); cursor: pointer;
     }
     .modal-body { font-size: 0.95rem; color: #334155; }
+    .modal-body a { color: var(--accent); font-weight: 600; text-decoration: underline; }
+    .modal-body a:hover { color: #1d4ed8; }
     .modal-body table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.88rem; }
     .modal-body th, .modal-body td { border: 1px solid #e2e8f0; padding: 9px 12px; text-align: left; }
     .modal-body th { background: #f8fafc; }
@@ -224,7 +226,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'asai_portal_8sec_v25';
+    const STORAGE_KEY = 'asai_portal_8sec_v26';
     const SECTIONS = [
       '1. Google AI Pro for Education 功能與操作指引',
       '2. 本處 Open Source 工具介紹',
@@ -328,9 +330,9 @@
           </ol>
           <h4>二、國際實務案例與研究治理提醒</h4>
           <ul>
-            <li><strong>時間壓縮案例：</strong>國際大學研究實測顯示，結合 Deep Research 探索與人工精讀，可將傳統 60–80 小時的初期文獻盤點壓縮至約 6 小時。</li>
-            <li><strong>Paywall 與引註查核（CQUniversity 評測）：</strong>Deep Research 無法穿透 IEEE / ScienceDirect 付費牆，且仍有約 10%–15% 引註誤差風險；正式投稿前務必經 <strong>CrossRef / OpenAlex</strong> 覆核。</li>
-            <li><strong>開發者自動化（Interactions API）：</strong>可透過 <code>deep-research-preview-04-2026</code> 以程式背景執行研究任務（詳見上方連結）。</li>
+            <li><strong>時間壓縮案例：</strong>國際大學研究實測顯示，結合 Deep Research 探索與人工精讀，可將傳統 60–80 小時的初期文獻盤點壓縮至約 6 小時（<a href="https://gemini.google/overview/deep-research/" target="_blank" rel="noopener">官方介紹與案例 ↗</a>）。</li>
+            <li><strong>Paywall 與引註查核（CQUniversity 評測）：</strong>Deep Research 無法穿透 IEEE / ScienceDirect 付費牆，且仍有約 10%–15% 引註誤差風險；正式投稿前務必經 <a href="https://search.crossref.org/" target="_blank" rel="noopener">CrossRef ↗</a> / <a href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex ↗</a> 覆核。</li>
+            <li><strong>開發者自動化（Interactions API）：</strong>可透過 <a href="https://ai.google.dev/gemini-api/docs/deep-research" target="_blank" rel="noopener">Deep Research API 官方文件 ↗</a> 使用 <code>deep-research-preview-04-2026</code> 以程式背景執行研究任務。</li>
           </ul>`,
         primaryLinkLabel: '開啟 Gemini Deep Research', primaryLinkUrl: 'https://gemini.google.com/',
         secondaryLinkLabel: 'Deep Research API 文件', secondaryLinkUrl: 'https://ai.google.dev/gemini-api/docs/deep-research'
@@ -551,9 +553,9 @@
           <table>
             <thead><tr><th>機構 / 領域</th><th>實際研究案例</th></tr></thead>
             <tbody>
-              <tr><td><strong>Rutgers &amp; Maryland 大學</strong>（數學／物理）</td><td>運用 Gemini 進階推理（Deep Think）解析高階數學論文邏輯，並輔助複雜物理／核融合模擬（如 Grad's conjecture 相關研究）。</td></tr>
-              <tr><td><strong>Stanford 醫學院</strong>（基因組／生醫）</td><td>運用 Gemini 生態系分析去識別化臨床與罕見疾病基因組資料集，大幅縮短罕病診斷與映射時間。</td></tr>
-              <tr><td><strong>Google Research</strong>（密碼學／理論 CS）</td><td>以 Deep Review 對抗式審查系統在論文投稿前檢查證明步驟中的隱藏假設與邏輯缺口。</td></tr>
+              <tr><td><strong>Rutgers &amp; Maryland 大學</strong>（數學／物理）</td><td>運用 Gemini 進階推理（Deep Think）解析高階數學論文邏輯，並輔助複雜物理／核融合模擬（<a href="https://blog.google/outreach-initiatives/education/" target="_blank" rel="noopener">Google Education 研究報導 ↗</a>）。</td></tr>
+              <tr><td><strong>Stanford 醫學院</strong>（基因組／生醫）</td><td>運用 Gemini 生態系分析去識別化臨床與罕見疾病基因組資料集，大幅縮短罕病診斷時間（<a href="https://blog.google/technology/ai/" target="_blank" rel="noopener">Google AI 案例庫 ↗</a>）。</td></tr>
+              <tr><td><strong>Google Research</strong>（密碼學／理論 CS）</td><td>以 Deep Review 對抗式審查系統在論文投稿前檢查證明步驟中的隱藏假設與邏輯缺口（<a href="https://research.google/blog/" target="_blank" rel="noopener">Google Research Blog ↗</a>）。</td></tr>
             </tbody>
           </table>`,
         primaryLinkLabel: 'Google Research Blog', primaryLinkUrl: 'https://research.google/blog/',
@@ -586,6 +588,7 @@ drive.mount('/content/drive')  # 將模型輸出存至 /content/drive/MyDrive/</
         contentHtml: `<h4>一、適用情境</h4>
           <p><strong>ThiannLive</strong> 專為國際研討會、雙語演講與跨國團隊會議設計，可即時將講者語音轉為多語系同步字幕。</p>
           <h4>二、快速安裝步驟</h4>
+          <p>專案原始碼與最新說明請見 <a href="https://github.com/AS-AIGC/ThiannLive" target="_blank" rel="noopener">AS-AIGC/ThiannLive GitHub ↗</a>：</p>
           <pre style="background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;font-size:0.82rem;"><code>git clone https://github.com/AS-AIGC/ThiannLive.git
 cd ThiannLive
 cp .env.example .env   # 依專案 README 填入語音辨識與翻譯模型參數</code></pre>
@@ -602,6 +605,7 @@ cp .env.example .env   # 依專案 README 填入語音辨識與翻譯模型參�
         title: 'AS-AIGC / TranscriptHub：AI 語音轉錄與逐字稿平台（安裝與使用教學）',
         summary: '整合 WhisperX 引擎的開源語音轉錄平台（Go + Node.js），含完整安裝指令、資料庫初始化與操作流程。',
         contentHtml: `<h4>一、環境安裝與啟動步驟（以 Backend 為例）</h4>
+          <p>完整架構與更新請見 <a href="https://github.com/AS-AIGC/TranscriptHub" target="_blank" rel="noopener">AS-AIGC/TranscriptHub GitHub ↗</a>（底層整合 <a href="https://github.com/m-bain/whisperX" target="_blank" rel="noopener">WhisperX 引擎 ↗</a>）：</p>
           <pre style="background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;font-size:0.82rem;"><code>git clone https://github.com/AS-AIGC/TranscriptHub.git
 cd TranscriptHub/apps/backend
 
@@ -624,7 +628,11 @@ node scripts/db-migrate.js
         id: 'SEC3-01', category: SECTIONS[2], status: '發布',
         title: 'GWS 常見應用與 Google Apps Script 實戰專頁（完整教學）',
         summary: '直接開啟獨立完整指南頁：收錄兩項院內 GAS 示範服務，以及信件合併、範本轉 PDF、定時提醒與附件歸檔等四大完整腳本。',
-        contentHtml: `<p>點擊下方「開啟 GWS 應用專頁」即可瀏覽完整教學頁面（含 4 大可複製的 Google Apps Script 程式碼與 3 步驟部署說明），或直接開啟下列院內示範服務：</p>`,
+        contentHtml: `<p>點擊 <a href="gws-apps.html" target="_blank" rel="noopener">開啟 GWS 常見應用完整專頁 ↗</a> 即可瀏覽 4 大可複製的 Google Apps Script 程式碼與 3 步驟部署說明，或直接開啟下列院內示範服務：</p>
+          <ul>
+            <li><a href="https://script.google.com/a/macros/as.edu.tw/s/AKfycbw_CeZjH_7Q45egTFuetVpyvfzyJV-zyCYQMclEgTD4v21HngP5cNMqD_JeIg16J1XV/exec" target="_blank" rel="noopener">開啟院內 GAS 應用服務 1 ↗</a>（需登入 <code>@as.edu.tw</code>）</li>
+            <li><a href="https://script.google.com/a/macros/as.edu.tw/s/AKfycbzyKsOjOISrNAB2lT6kc4Gb8ucUVXyYGeyC061u2lPBpQZPU72Q9cGni5-fnA8305o/exec" target="_blank" rel="noopener">開啟院內 GAS 應用服務 2 ↗</a>（需登入 <code>@as.edu.tw</code>）</li>
+          </ul>`,
         primaryLinkLabel: '開啟 GWS 應用專頁', primaryLinkUrl: 'gws-apps.html',
         secondaryLinkLabel: '開啟 GAS 應用 1', secondaryLinkUrl: 'https://script.google.com/a/macros/as.edu.tw/s/AKfycbw_CeZjH_7Q45egTFuetVpyvfzyJV-zyCYQMclEgTD4v21HngP5cNMqD_JeIg16J1XV/exec'
       },
@@ -632,7 +640,12 @@ node scripts/db-migrate.js
         id: 'SEC3-02', category: SECTIONS[2], status: '發布',
         title: '院內 Google Apps Script 實務應用（示範服務 1 & 2）',
         summary: '體驗本處/院內建置之 Google Apps Script 網頁應用範例（需登入 @as.edu.tw 帳號）。',
-        contentHtml: `<p>透過 Google Apps Script 串接 Sheets、Drive 與 Gmail，無須額外主機即可打造內部自動化小工具。</p>`,
+        contentHtml: `<p>透過 <a href="https://developers.google.com/apps-script" target="_blank" rel="noopener">Google Apps Script ↗</a> 串接 Sheets、Drive 與 Gmail，無須額外主機即可打造內部自動化小工具：</p>
+          <ul>
+            <li><a href="https://script.google.com/a/macros/as.edu.tw/s/AKfycbw_CeZjH_7Q45egTFuetVpyvfzyJV-zyCYQMclEgTD4v21HngP5cNMqD_JeIg16J1XV/exec" target="_blank" rel="noopener">院內 GAS 應用服務 1 ↗</a>（表單與試算表串接示範）</li>
+            <li><a href="https://script.google.com/a/macros/as.edu.tw/s/AKfycbzyKsOjOISrNAB2lT6kc4Gb8ucUVXyYGeyC061u2lPBpQZPU72Q9cGni5-fnA8305o/exec" target="_blank" rel="noopener">院內 GAS 應用服務 2 ↗</a>（跨 GWS 自動化流程示範）</li>
+            <li>更多程式碼範本請見 <a href="gws-apps.html" target="_blank" rel="noopener">GWS 常見應用完整專頁 ↗</a>。</li>
+          </ul>`,
         primaryLinkLabel: 'GAS 應用 1', primaryLinkUrl: 'https://script.google.com/a/macros/as.edu.tw/s/AKfycbw_CeZjH_7Q45egTFuetVpyvfzyJV-zyCYQMclEgTD4v21HngP5cNMqD_JeIg16J1XV/exec',
         secondaryLinkLabel: 'GAS 應用 2', secondaryLinkUrl: 'https://script.google.com/a/macros/as.edu.tw/s/AKfycbzyKsOjOISrNAB2lT6kc4Gb8ucUVXyYGeyC061u2lPBpQZPU72Q9cGni5-fnA8305o/exec'
       },
@@ -659,9 +672,9 @@ node scripts/db-migrate.js
             <text x="606" y="64" text-anchor="middle" font-size="10" fill="#475569">通知同仁領取證明</text>
           </svg>
           <h4>案例一：教育訓練／研討會自動發證流程</h4>
-          <p>Google 表單收集簽到名單 → 試算表觸發 Apps Script 套入 Google Doc 證明書範本 → 自動轉存 PDF 至 Drive 並透過 Gmail 寄給與會同仁，省去人工排版與寄信工時。</p>
+          <p>Google 表單收集簽到名單 → 試算表觸發 Apps Script 套入 Google Doc 證明書範本 → 自動轉存 PDF 至 Drive 並透過 Gmail 寄給與會同仁（完整程式碼見 <a href="gws-apps.html" target="_blank" rel="noopener">GWS 實戰專頁 ↗</a>）。</p>
           <h4>案例二：ASAI 專區免主機 CMS 與定時爬蟲（即本網站）</h4>
-          <p>以 Google 試算表作為資料庫，搭配 Apps Script <code>doGet()</code> 嵌入 Google Sites，並設定每週排程自動爬取 Google Developers 與 Workspace Updates 新訊。</p>`,
+          <p>以 Google 試算表作為資料庫，搭配 Apps Script <code>doGet()</code> 嵌入 Google Sites，並設定每週排程自動爬取 <a href="https://developers.googleblog.com/" target="_blank" rel="noopener">Google Developers ↗</a> 與 <a href="https://workspaceupdates.googleblog.com/" target="_blank" rel="noopener">Workspace Updates ↗</a> 新訊。</p>`,
         primaryLinkLabel: '查看完整實戰頁', primaryLinkUrl: 'gws-apps.html'
       },
       {
@@ -772,11 +785,11 @@ node scripts/db-migrate.js
           </svg>
           <h4>案例一：POS_GEMINI 財產管理與智慧盤點系統</h4>
           <ul>
-            <li><strong>開發模式：</strong>透過 Antigravity 規劃 <code>SPECIFICATION.md</code> 與多階段任務，由代理自動撰寫 FastAPI 後端、Supabase 資料表與前端介面。</li>
-            <li><strong>AI 整合：</strong>串接地端 <code>gemma-4-31B-it</code> 實現財產標籤多模態 OCR 與全庫自然語言智慧搜尋，並以自動化測試與 Browser Subagent 驗證。</li>
+            <li><strong>開發模式：</strong>透過 <a href="https://antigravity.google/" target="_blank" rel="noopener">Antigravity ↗</a> 規劃 <code>SPECIFICATION.md</code> 與多階段任務，由代理自動撰寫 FastAPI 後端、Supabase 資料表與前端介面。</li>
+            <li><strong>AI 整合：</strong>串接 <a href="https://api.ascs.sinica.edu.tw/main/" target="_blank" rel="noopener">院內 AS API ↗</a> 地端 <code>gemma-4-31B-it</code> 實現財產標籤多模態 OCR 與全庫自然語言智慧搜尋，並以自動化測試與 Browser Subagent 驗證。</li>
           </ul>
-          <h4>案例二：ASAI 資源專區入口網</h4>
-          <p>由自然語言需求出發，自動產出 Google Sites 嵌入版、本機 Demo 與 Apps Script 定時爬蟲，並於內建瀏覽器即時預覽與修正版面。</p>`,
+          <h4>案例二：ASAI 資源專區入口網（<a href="https://github.com/ccchungdaw/asai-portal" target="_blank" rel="noopener">GitHub 原始碼 ↗</a>）</h4>
+          <p>由自然語言需求出發，自動產出 <a href="https://ccchungdaw.github.io/asai-portal/" target="_blank" rel="noopener">線上專區網頁 ↗</a>、Google Sites 嵌入版與 Apps Script 定時爬蟲，並於內建瀏覽器即時預覽與修正版面。</p>`,
         primaryLinkLabel: 'antigravity.google', primaryLinkUrl: 'https://antigravity.google/',
         secondaryLinkLabel: '成果簡報資料夾', secondaryLinkUrl: 'https://drive.google.com/drive/folders/1CI_AgbrMOm3YtL67zfq2RuDGZd1D-eoi'
       },
@@ -826,11 +839,11 @@ node scripts/db-migrate.js
         title: 'AI Studio 實戰案例：PDF 結構化數據擷取 & 研究原型建置',
         summary: '以實際研究與行政場景示範如何運用 Gemini Structured Outputs 擷取論文數據，及透過 Build 快速生成儀器預約原型。',
         contentHtml: `<h4>案例一：批次論文／實驗報告結構化擷取（JSON Schema）</h4>
-          <p>透過 Google AI Studio 測試 Prompt 並開啟 <strong>Structured Outputs</strong>，將數十頁 PDF 報告自動轉換為標準 JSON 表格（作者、方法、指標、誤差值），直接匯入試算表分析。</p>
+          <p>透過 <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio ↗</a> 測試 Prompt 並開啟 <a href="https://ai.google.dev/gemini-api/docs/structured-output" target="_blank" rel="noopener">Structured Outputs ↗</a>，將數十頁 PDF 報告自動轉換為標準 JSON 表格（作者、方法、指標、誤差值），直接匯入試算表分析。</p>
           <h4>案例二：AI Studio Build 快速原型 &amp; Stream 除錯</h4>
           <ul>
-            <li><strong>Build：</strong>輸入需求即產出整合 Google Sheets 的實驗室儀器預約網頁原型。</li>
-            <li><strong>Stream：</strong>共享螢幕畫面請 Gemini 即時協助排查 Python 資料視覺化腳本錯誤。</li>
+            <li><strong>Build：</strong>於 <a href="https://aistudio.google.com/" target="_blank" rel="noopener">AI Studio Build 分頁 ↗</a> 輸入需求，即產出整合 Google Sheets 的實驗室儀器預約網頁原型。</li>
+            <li><strong>Stream：</strong>透過即時螢幕分享功能請 Gemini 協助排查 Python 資料視覺化腳本錯誤（參考 <a href="https://me.developers.google.com/discover" target="_blank" rel="noopener">Google Developers Discover ↗</a>）。</li>
           </ul>`,
         primaryLinkLabel: '前往 AI Studio', primaryLinkUrl: 'https://aistudio.google.com/',
         secondaryLinkLabel: 'Developers Discover', secondaryLinkUrl: 'https://me.developers.google.com/discover'
@@ -1070,7 +1083,8 @@ print(resp.json()["choices"][0]["message"]["content"])</code></pre>
         id: 'SEC8-04', category: SECTIONS[7], status: '發布',
         title: '處內 AI 應用小成果精選（6 項實務分享案例）',
         summary: '彙整本處同仁於內部成果分享會發表之 6 項 AI 應用：視覺化報表、資安痛點排查、日誌分析、行政 AI 助手與規格驅動開發。',
-        contentHtml: `<h4>處內同仁 AI 實務應用成果一覽（簡報資料夾）</h4>
+        contentHtml: `<p>彙整本處歷年於 <a href="https://drive.google.com/drive/folders/1CI_AgbrMOm3YtL67zfq2RuDGZd1D-eoi" target="_blank" rel="noopener">簡報分享資料夾 ↗</a> 發表之 6 項 AI 應用，歡迎院內同仁參考：</p>
+          <h4>處內同仁 AI 實務應用成果一覽</h4>
           <table>
             <thead><tr><th>編號</th><th>應用主題</th><th>報告人</th><th>解決痛點與應用亮點</th></tr></thead>
             <tbody>
@@ -1078,7 +1092,7 @@ print(resp.json()["choices"][0]["message"]["content"])</code></pre>
               <tr><td>2</td><td>運用 AI 提升現行業務效率</td><td>蕭炳南</td><td>針對日常行政與系統維運流程導入 AI 輔助，加速文件與資料處理</td></tr>
               <tr><td>3</td><td>讓 AI 協助你解決資安痛點（含互動 DEMO）</td><td>張宗典</td><td>結合 AI 快速判讀資安弱點與事件處置建議（資料夾內附互動式 HTML DEMO）</td></tr>
               <tr><td>4</td><td>輔助系統告警、設定與日誌分析</td><td>顏景喆</td><td>利用 LLM 解析大量系統 Log 與設定檔，迅速定位異常告警原因</td></tr>
-              <tr><td>5</td><td>告別行政迷宮！處內專屬「行政 AI 助手」</td><td>張康菁、杜昀儒</td><td>彙整處內行政規定與流程，提供同仁即時問答導引</td></tr>
+              <tr><td>5</td><td>告別行政迷宮！處內專屬「行政 AI 助手」</td><td>張康菁、杜昀儒</td><td>彙整處內行政規定與流程，提供同仁即時問答導引（可搭配 <a href="https://asai.sinica.edu.tw/" target="_blank" rel="noopener">ASAI Suite ↗</a>）</td></tr>
               <tr><td>6</td><td>規格驅動的 AI 協作開發</td><td>温子增</td><td>以規格文件（Spec）驅動 AI 代理進行系統開發與測試驗證</td></tr>
             </tbody>
           </table>`,
