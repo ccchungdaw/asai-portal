@@ -230,7 +230,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'asai_portal_8sec_v26';
+    const STORAGE_KEY = 'asai_portal_8sec_v27';
     const SECTIONS = [
       '1. Google AI Pro for Education 功能與操作指引',
       '2. 本處 Open Source 工具介紹',
@@ -536,6 +536,32 @@
         secondaryLinkLabel: 'Workspace 學習中心', secondaryLinkUrl: 'https://support.google.com/a/users/'
       },
       {
+        id: 'SEC1-05G', category: SECTIONS[0], status: '發布',
+        title: '【教育版｜本院】Google Classroom 中的 Gemini：課程設計與工作坊管理',
+        summary: '介紹教育版專屬 Google Classroom AI 功能：教案與評量題庫生成、課程教材導引提示詞，以及院內工作坊學員管理案例。',
+        contentHtml: `<h4>一、Google Classroom + Gemini 工作坊流程圖</h4>
+          <svg viewBox="0 0 680 100" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
+            <rect x="16" y="22" width="184" height="54" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="108" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">匯入課程大綱與講義</text>
+            <text x="108" y="62" text-anchor="middle" font-size="10" fill="#475569">Google Docs / Slides</text>
+            <path d="M206 49 H242" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="246" y="22" width="192" height="54" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+            <text x="342" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Gemini 輔助出題與指引</text>
+            <text x="342" y="62" text-anchor="middle" font-size="10" fill="#475569">產出課後測驗與學習提示</text>
+            <path d="M444 49 H480" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="484" y="22" width="180" height="54" rx="10" fill="#faf5ff" stroke="#9333ea"/>
+            <text x="574" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#6b21a8">派發 Colab 作業與追蹤</text>
+            <text x="574" y="62" text-anchor="middle" font-size="10" fill="#475569">自動批改與學習進度統計</text>
+          </svg>
+          <h4>二、院內工作坊與教學實務案例</h4>
+          <ul>
+            <li><strong>AI 實作工作坊：</strong>透過 Classroom 集中派發 Colab 練習題與簡報教材，學員繳交後直接追蹤完成率。</li>
+            <li><strong>Gemini 課程設計：</strong>依講義自動產生分級評量題目與課前預習導引（詳見 <a href="https://support.google.com/edu/classroom/" target="_blank" rel="noopener">Google Classroom 說明中心 ↗</a>）。</li>
+          </ul>`,
+        primaryLinkLabel: '開啟 Google Classroom', primaryLinkUrl: 'https://classroom.google.com/',
+        secondaryLinkLabel: 'Classroom AI 教學', secondaryLinkUrl: 'https://support.google.com/edu/classroom/'
+      },
+      {
         id: 'SEC1-06', category: SECTIONS[0], status: '發布',
         title: '【教育版｜研究】Gemini Deep Think / Deep Review 科學推導與國際大學案例',
         summary: '收錄 Rutgers、Maryland（數學／物理）與 Stanford 醫學院（基因組研究）等國際大學真實案例，及理論證明對抗式審查。',
@@ -680,6 +706,59 @@ node scripts/db-migrate.js
           <h4>案例二：ASAI 專區免主機 CMS 與定時爬蟲（即本網站）</h4>
           <p>以 Google 試算表作為資料庫，搭配 Apps Script <code>doGet()</code> 嵌入 Google Sites，並設定每週排程自動爬取 <a href="https://developers.googleblog.com/" target="_blank" rel="noopener">Google Developers ↗</a> 與 <a href="https://workspaceupdates.googleblog.com/" target="_blank" rel="noopener">Workspace Updates ↗</a> 新訊。</p>`,
         primaryLinkLabel: '查看完整實戰頁', primaryLinkUrl: 'gws-apps.html'
+      },
+      {
+        id: 'SEC3-04', category: SECTIONS[2], status: '發布',
+        title: 'Looker Studio（原 Data Studio）實戰：串接 Sheets 打造互動儀表板',
+        summary: '免費將 Google Sheets 統計表（如課程人數、ASAI 月用量）轉為互動式視覺化報表，並可直接嵌入 Google Sites。',
+        contentHtml: `<h4>一、Data Studio / Looker Studio 報表架構圖</h4>
+          <svg viewBox="0 0 680 100" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
+            <rect x="16" y="22" width="184" height="54" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="108" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Google Sheets 資料源</text>
+            <text x="108" y="62" text-anchor="middle" font-size="10" fill="#475569">課程簽到 / ASAI 月用量表</text>
+            <path d="M206 49 H242" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="246" y="22" width="192" height="54" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+            <text x="342" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Looker Studio 視覺化</text>
+            <text x="342" y="62" text-anchor="middle" font-size="10" fill="#475569">趨勢折線圖・單位篩選器</text>
+            <path d="M444 49 H480" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="484" y="22" width="180" height="54" rx="10" fill="#faf5ff" stroke="#9333ea"/>
+            <text x="574" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#6b21a8">嵌入 Google Sites 分享</text>
+            <text x="574" y="62" text-anchor="middle" font-size="10" fill="#475569">試算表更新即同步刷新</text>
+          </svg>
+          <h4>二、院內實務範例</h4>
+          <ul>
+            <li><strong>課程與用量儀表板：</strong>直接連結 <a href="https://docs.google.com/spreadsheets/d/1hutHcI8vwuDpDSTNvg6cd1IKhPKrcyu6fjyg0wf86wE/edit?gid=343873248#gid=343873248" target="_blank" rel="noopener">本處 AI 課程與 ASAI 用量表 ↗</a>，製作年度場次、滿意度與逐字稿使用趨勢圖。</li>
+            <li><strong>一鍵嵌入 Google Sites：</strong>於 Looker Studio 複製內嵌網址，在 Google Sites 貼上即可隨試算表即時更新（<a href="https://support.google.com/looker-studio/" target="_blank" rel="noopener">Looker Studio 官方教學 ↗</a>）。</li>
+          </ul>`,
+        primaryLinkLabel: '開啟 Looker Studio', primaryLinkUrl: 'https://lookerstudio.google.com/',
+        secondaryLinkLabel: '官方教學文件', secondaryLinkUrl: 'https://support.google.com/looker-studio/'
+      },
+      {
+        id: 'SEC3-05', category: SECTIONS[2], status: '發布',
+        title: 'Google Workspace Studio / Workflow 自動化範例：跨應用串接實務',
+        summary: '示範免寫程式的 Google Workflow 自動化：收信自動摘要、表單報名建日曆與定期彙報至 Chat 群組。',
+        contentHtml: `<h4>一、跨應用 Workflow 自動化示意圖</h4>
+          <svg viewBox="0 0 680 100" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
+            <rect x="16" y="22" width="184" height="54" rx="10" fill="#fef2f2" stroke="#ef4444"/>
+            <text x="108" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">觸發事件 (Trigger)</text>
+            <text x="108" y="62" text-anchor="middle" font-size="10" fill="#475569">收到公文信 / 表單送出</text>
+            <path d="M206 49 H242" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="246" y="22" width="192" height="54" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+            <text x="342" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Gemini AI 判斷與摘要</text>
+            <text x="342" y="62" text-anchor="middle" font-size="10" fill="#475569">萃取日期・承辦人・重點</text>
+            <path d="M444 49 H480" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="484" y="22" width="180" height="54" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="574" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">多點派送 (Actions)</text>
+            <text x="574" y="62" text-anchor="middle" font-size="10" fill="#475569">寫入 Sheets + 發送 Chat</text>
+          </svg>
+          <h4>二、三大常用 Workflow 範例</h4>
+          <ul>
+            <li><strong>公文／會議通知分流：</strong>Gmail 收到特定主旨信件 → AI 萃取截止日期與摘要 → 自動寫入待辦 Sheets 並通知 Google Chat。</li>
+            <li><strong>活動報名自動化：</strong>表單送出 → 自動建立 Google 日曆活動邀請 → 寄送含 Drive 教材連結的行前通知信。</li>
+            <li><strong>每週進度彙報：</strong>每週五下午定時讀取專案試算表 → Gemini 彙整本週完成事項 → 貼至團隊 Chat 空間（<a href="https://support.google.com/a/users/answer/13623696" target="_blank" rel="noopener">Workspace AI 工作流教學 ↗</a>）。</li>
+          </ul>`,
+        primaryLinkLabel: 'Workspace 學習中心', primaryLinkUrl: 'https://support.google.com/a/users/',
+        secondaryLinkLabel: 'Apps Script 自動化', secondaryLinkUrl: 'https://developers.google.com/apps-script'
       },
       {
         id: 'SEC4-01', category: SECTIONS[3], status: '發布',
