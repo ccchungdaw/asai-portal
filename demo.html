@@ -238,7 +238,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'asai_portal_reorg_v34';
+    const STORAGE_KEY = 'asai_portal_reorg_v35';
     const SECTIONS = [
       '1. 本院 AI 資源總覽',
       '2. 雲端 AI 服務與應用',
@@ -352,7 +352,17 @@
             <li><strong>Google Meet / Chat：</strong>Meet 右上角多出「幫我記筆記」、Chat 支援 Ask Gemini 整理對話。</li>
             <li><strong>Google Vids / Workspace Studio / Classroom：</strong>解鎖 AI 影片製作、無程式碼自動化與課程出題輔助。</li>
           </ul>
-          <h4>二、Google Workspace for Education AI 配額完整比較表</h4>
+          <h4>二、除了 Quota 提升外，綁定授權還帶來哪些核心效益？</h4>
+          <table>
+            <thead><tr><th>效益面向</th><th>具體內容說明</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. 原生跨應用整合</strong></td><td>無須在外部 AI 網頁與辦公軟體間複製貼上：直接在 Docs 用 <code>@</code> 引用 Drive 文件、在 Gmail 摘要長信、在 Meet 會後自動寄筆記。</td></tr>
+              <tr><td><strong>2. 從「無」到「有」解鎖新功能</strong></td><td>不只是額度變多，而是解鎖基礎教育版完全沒有的 <strong>Sheets <code>=AI()</code> 與 Canvas</strong>、<strong>Slides AI 簡報生成</strong>、<strong>Google Vids</strong>、<strong>Meet 記筆記</strong>與 <strong>Workspace Studio</strong>。</td></tr>
+              <tr><td><strong>3. 機構級資安與合規保護</strong></td><td>受 Workspace 教育／企業保護條款約束：<strong>院內資料不用於訓練公開模型、不經人工審閱</strong>，並支援院內 DLP 防外洩與管理稽核。</td></tr>
+              <tr><td><strong>4. 旗艦模型與 1M Context</strong></td><td>由基礎模型升級為旗艦推理模型（Pro / Thinking），一次可讀入數百頁計畫書或跨文件進行深度比對。</td></tr>
+            </tbody>
+          </table>
+          <h4>三、Google Workspace for Education AI 配額完整比較表</h4>
           <table>
             <thead>
               <tr><th>功能 / 項目</th><th>Education Fundamentals / Standard</th><th>Education Plus（基礎）</th><th>Google AI Pro for Education（本院加購）</th></tr>
@@ -369,7 +379,7 @@
               <tr><td><strong>資料隱私與訓練保護</strong></td><td colspan="3">受教育／企業級資料保護規範，院內資料<strong>不會</strong>用於訓練公開模型</td></tr>
             </tbody>
           </table>
-          <h4>三、如何識別自己的 GWS 帳號已綁定 Google AI Pro for Education 授權？</h4>
+          <h4>四、如何識別自己的 GWS 帳號已綁定 Google AI Pro for Education 授權？</h4>
           <p>請先確認瀏覽器已登入<strong>中央研究院 GWS 帳號（<code>@as.edu.tw</code>）</strong>，並檢查下列 3 處特徵：</p>
           <ol>
             <li><strong>Gmail / Drive / Docs / Sheets / Slides 右上角出現 Gemini 星星（✦）：</strong>這是最明顯的辨識標誌，點擊星星即可開啟右側 AI 輔助面板（Sheets 亦可使用 <code>=AI()</code> 函式）。</li>
@@ -391,10 +401,11 @@
             <tbody>
               <tr><td><strong>適用帳號與管理</strong></td><td>院內網域帳號（<code>@as.edu.tw</code>），由資服處集中派發授權</td><td>個人 <code>@gmail.com</code> 帳號，自行透過 Google One 月租訂閱</td></tr>
               <tr><td><strong>資料隱私與合規</strong></td><td><strong>嚴格教育／企業保護</strong>：資料不訓練公開模型、支援 DLP</td><td>依個人消費性帳號隱私設定而定</td></tr>
-              <tr><td><strong>新功能上線時程</strong></td><td>需經教育／企業合規審查，通常較個人版晚釋出</td><td><strong>搶先體驗</strong>：實驗性模型與新功能通常較早上線</td></tr>
+              <tr><td><strong>新功能上線時程</strong></td><td>需經教育／企業合規審查與 Admin Console 分階段推送，<strong>新功能通常比個人版慢</strong>（部分實驗性功能不會立即開放）</td><td><strong>搶先體驗</strong>：最新功能（如 <strong>Spark</strong>、實驗性 Labs 工具與新模型）通常較早上線</td></tr>
               <tr><td><strong>Antigravity 額度</strong></td><td>受機構資安政策與授權架構約束</td><td><strong>額度給得較多</strong>：高優先流量，用盡可加購 AI Credits</td></tr>
               <tr><td><strong>Colab 算力與 API</strong></td><td>無個人版附贈額度（院內算力請見第 8 區 ASCS / AS API）</td><td>附帶 <strong>Colab 200U/月</strong> + <strong>API $10/月 Credits</strong></td></tr>
               <tr><td><strong>雲端儲存空間</strong></td><td>依院內 Workspace 空間政策，不含個人 5TB</td><td><strong>直接附帶 5 TB</strong> Google One 空間（支援家庭共享）</td></tr>
+              <tr><td><strong>核心價值取向</strong></td><td><strong>安全合規 × 團隊協作</strong>：適合處理院內公務、計畫書與跨處室 GWS 整合</td><td><strong>個人極致算力 × 搶先功能</strong>：適合獨立開發、GPU 實驗與體驗最新 AI 功能</td></tr>
             </tbody>
           </table>`,
         primaryLinkLabel: 'Google One 個人方案', primaryLinkUrl: 'https://one.google.com/about/plans',
