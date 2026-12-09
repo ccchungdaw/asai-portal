@@ -1,4 +1,4 @@
-const SHEET_NAME = 'ASAI_Content';
+﻿const SHEET_NAME = 'ASAI_Content';
 const ADMIN_EMAILS = [];
 
 function doGet(e) {
@@ -576,7 +576,7 @@ node scripts/db-migrate.js
       '2026-12-09', '發布'
     ],
     [
-      'SEC5-01', '5. 其他 AI 工具介紹',
+      'SEC5-01', '5. Google 各種 AI 應用介紹',
       'Google AI Studio 與 Gemini API Key 申請及 Python 快速上手',
       '圖解申請 Gemini API Key（免費層即可原型驗證），並使用官方 google-genai SDK 與 Interactions API 呼叫模型。',
       `<ol>
@@ -589,7 +589,7 @@ node scripts/db-migrate.js
       '2026-11-26', '發布'
     ],
     [
-      'SEC5-02', '5. 其他 AI 工具介紹',
+      'SEC5-02', '5. Google 各種 AI 應用介紹',
       'AI Studio Build（Vibe Coding）與 Stream 即時多模態互動',
       '用自然語言從單一提示詞建置含登入與資料庫的全端／Android 應用，或透過螢幕分享讓 Gemini 即時協助除錯。',
       `<ul>
@@ -602,7 +602,7 @@ node scripts/db-migrate.js
       '2026-11-20', '發布'
     ],
     [
-      'SEC5-03', '5. 其他 AI 工具介紹',
+      'SEC5-03', '5. Google 各種 AI 應用介紹',
       'Google Developers Discover：AI 開發工具與最新技術資源',
       '定期彙整 Google Developers 生態系最新 AI 開發工具、模型更新（Gemini / Gemma）與實作教學（支援自動定時爬取）。',
       `<h4>常用模型與工具選型對照</h4>
@@ -620,7 +620,7 @@ node scripts/db-migrate.js
       '2026-11-15', '發布'
     ],
     [
-      'SEC5-04', '5. 其他 AI 工具介紹',
+      'SEC5-04', '5. Google 各種 AI 應用介紹',
       'AI Studio 實戰案例：PDF 結構化數據擷取 & 研究原型建置',
       '以實際研究與行政場景示範如何運用 Gemini Structured Outputs 擷取論文數據，及透過 Build 快速生成儀器預約原型。',
       `<h4>案例一：批次論文／實驗報告結構化擷取（JSON Schema）</h4>
@@ -635,7 +635,7 @@ node scripts/db-migrate.js
       '2026-12-09', '發布'
     ],
     [
-      'SEC5-05', '5. 其他 AI 工具介紹',
+      'SEC5-05', '5. Google 各種 AI 應用介紹',
       'Google Colab 實戰案例：呼叫 Gemini / 地端模型與 A100 GPU 應用',
       '示範如何在 Colab 安全讀取 Secrets 金鑰，呼叫 Gemini API 批次整理 Drive 論文、串接院內 AS API，或用 A100 跑開源模型。',
       `<h4>Colab 串接雲端／地端模型架構圖</h4>
@@ -999,7 +999,7 @@ function syncLatestGwsUpdates() {
     {
       name: 'Google Developers',
       url: 'https://developers.googleblog.com/feeds/posts/default/',
-      category: '5. 其他 AI 工具介紹',
+      category: '5. Google 各種 AI 應用介紹',
       keywords: ['ai', 'gemini', 'studio', 'gemma']
     },
     {
@@ -1089,3 +1089,4 @@ function installWeeklySyncTrigger() {
     .atHour(9)
     .create();
 }
+
