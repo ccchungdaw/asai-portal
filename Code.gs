@@ -39,8 +39,15 @@ function setupSheet() {
     [
       'SEC1-01', '1. Google AI Pro for Education 功能與操作指引',
       '【教育版｜本院】GWS 各項 AI 功能與配額提升對照表',
-      '本院教育版（Google AI Pro for Education）授權解鎖之完整配額：1M Context、Deep Research 20 份/日、Sheets AI 25,000 次/月與資料不訓練保護。',
-      `<h4>Google Workspace for Education AI 配額完整比較表</h4>
+      '綁定後，Gmail、Drive、Docs、Sheets、Slides 等服務右上角會多一顆 Gemini 星星（✦）！完整比較各方案配額與授權識別方式。',
+      `<h4>一、綁定 Google AI Pro for Education 後，哪些 GWS 服務多了 AI 輔助？</h4>
+      <p>當您的 <code>@as.edu.tw</code> 帳號成功配發授權後，以下 Google 服務都會直接解鎖內嵌 AI 輔助（<strong>最直觀的特徵就是各服務右上角多了一顆 Gemini 星星 ✦</strong>）：</p>
+      <ul>
+        <li><strong>Gmail / Google Drive / Docs / Sheets / Slides：</strong>畫面<strong>右上角多一顆 Gemini 星星（✦）</strong>，隨時可呼叫側邊欄摘要信件、跨文件撰稿、使用 <code>=AI()</code> 函式或生成簡報與配圖。</li>
+        <li><strong>Google Meet / Chat：</strong>Meet 右上角多出「幫我記筆記」、Chat 支援 Ask Gemini 整理對話。</li>
+        <li><strong>Google Vids / Workspace Studio / Classroom：</strong>解鎖 AI 影片製作、無程式碼自動化與課程出題輔助。</li>
+      </ul>
+      <h4>二、Google Workspace for Education AI 配額完整比較表</h4>
       <table>
         <thead>
           <tr><th>功能 / 項目</th><th>Education Fundamentals / Standard</th><th>Education Plus（基礎）</th><th>Google AI Pro for Education（本院加購）</th></tr>

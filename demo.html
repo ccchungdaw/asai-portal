@@ -238,7 +238,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'asai_portal_reorg_v33';
+    const STORAGE_KEY = 'asai_portal_reorg_v34';
     const SECTIONS = [
       '1. 本院 AI 資源總覽',
       '2. 雲端 AI 服務與應用',
@@ -288,7 +288,7 @@
           <table>
             <thead><tr><th>資源體系</th><th>代表服務 / 工具</th><th>適用對象與資安特性</th></tr></thead>
             <tbody>
-              <tr><td><strong>雲端授權 AI</strong></td><td>Gemini 網頁版、Deep Research、NotebookLM、GWS（Gmail / Docs / Sheets / Meet / Classroom）</td><td>全院 <code>@as.edu.tw</code> 帳號；受教育版條款保護，資料不用於訓練公開模型。</td></tr>
+              <tr><td><strong>雲端授權 AI</strong></td><td>Gemini 網頁版、Deep Research、NotebookLM；綁定後在 <strong>Gmail、Drive、Docs、Sheets、Slides 右上角都會多一顆 Gemini 星星（✦）</strong>，另有 Meet 記筆記、Chat、Vids 與 Classroom AI</td><td>全院 <code>@as.edu.tw</code> 帳號；受教育版條款保護，資料不用於訓練公開模型。</td></tr>
               <tr><td><strong>院內地端服務</strong></td><td><a href="https://asai.sinica.edu.tw/" target="_blank" rel="noopener">ASAI Suite ↗</a>（AI 助理／萬事通／逐字稿）、<a href="https://api.ascs.sinica.edu.tw/main/" target="_blank" rel="noopener">AS API Console ↗</a>（<code>gemma-4-31B-it</code>）</td><td>資料完全落地院內伺服器不外流，最適合機敏公務、未發表研究與 OCR 辨識。</td></tr>
               <tr><td><strong>本處開源與自動化</strong></td><td><a href="https://github.com/AS-AIGC/ThiannLive" target="_blank" rel="noopener">ThiannLive ↗</a>、<a href="https://github.com/AS-AIGC/TranscriptHub" target="_blank" rel="noopener">TranscriptHub ↗</a>、院內 GAS 應用</td><td>可自由部署於研究團隊或行政單位，支援跨系統串接與客製化擴充。</td></tr>
             </tbody>
@@ -344,8 +344,15 @@
       {
         id: 'SEC1-01', category: SECTIONS[0], status: '發布',
         title: '【教育版｜本院】GWS 各項 AI 功能與配額提升對照表',
-        summary: '本院教育版（Google AI Pro for Education）授權解鎖之完整配額：1M Context、Deep Research 20 份/日、Sheets AI 25,000 次/月與資料不訓練保護。',
-        contentHtml: `<h4>Google Workspace for Education AI 配額完整比較表</h4>
+        summary: '綁定後，Gmail、Drive、Docs、Sheets、Slides 等服務右上角會多一顆 Gemini 星星（✦）！完整比較各方案配額與授權識別方式。',
+        contentHtml: `<h4>一、綁定 Google AI Pro for Education 後，哪些 GWS 服務多了 AI 輔助？</h4>
+          <p>當您的 <code>@as.edu.tw</code> 帳號成功配發授權後，以下 Google 服務都會直接解鎖內嵌 AI 輔助（<strong>最直觀的特徵就是各服務右上角多了一顆 Gemini 星星 ✦</strong>）：</p>
+          <ul>
+            <li><strong>Gmail / Google Drive / Docs / Sheets / Slides：</strong>畫面<strong>右上角多一顆 Gemini 星星（✦）</strong>，隨時可呼叫側邊欄摘要信件、跨文件撰稿、使用 <code>=AI()</code> 函式或生成簡報與配圖。</li>
+            <li><strong>Google Meet / Chat：</strong>Meet 右上角多出「幫我記筆記」、Chat 支援 Ask Gemini 整理對話。</li>
+            <li><strong>Google Vids / Workspace Studio / Classroom：</strong>解鎖 AI 影片製作、無程式碼自動化與課程出題輔助。</li>
+          </ul>
+          <h4>二、Google Workspace for Education AI 配額完整比較表</h4>
           <table>
             <thead>
               <tr><th>功能 / 項目</th><th>Education Fundamentals / Standard</th><th>Education Plus（基礎）</th><th>Google AI Pro for Education（本院加購）</th></tr>
@@ -362,11 +369,11 @@
               <tr><td><strong>資料隱私與訓練保護</strong></td><td colspan="3">受教育／企業級資料保護規範，院內資料<strong>不會</strong>用於訓練公開模型</td></tr>
             </tbody>
           </table>
-          <h4>二、如何識別自己的 GWS 帳號已綁定 Google AI Pro for Education 授權？</h4>
+          <h4>三、如何識別自己的 GWS 帳號已綁定 Google AI Pro for Education 授權？</h4>
           <p>請先確認瀏覽器已登入<strong>中央研究院 GWS 帳號（<code>@as.edu.tw</code>）</strong>，並檢查下列 3 處特徵：</p>
           <ol>
+            <li><strong>Gmail / Drive / Docs / Sheets / Slides 右上角出現 Gemini 星星（✦）：</strong>這是最明顯的辨識標誌，點擊星星即可開啟右側 AI 輔助面板（Sheets 亦可使用 <code>=AI()</code> 函式）。</li>
             <li><strong>Gemini 網頁版（<a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com ↗</a>）：</strong>模型選單可使用旗艦推理／Pro 模型與 <strong>Deep Research</strong>，且介面顯示受機構資料保護（不會跳出個人版升級付費按鈕）。</li>
-            <li><strong>Gmail / Docs / Sheets 編輯器：</strong>畫面右上角或工具列出現 <strong>「詢問 Gemini（Ask Gemini）」星號圖示</strong>，且 Google Sheets 可直接輸入 <code>=AI()</code> 智慧函式。</li>
             <li><strong>Google Meet 會議室：</strong>右上角出現 <strong>「幫我記筆記（Take notes for me）」</strong> 圖示。</li>
           </ol>
           <p><strong>💡 授權申請提醒：</strong>若確認已登入院內 <code>@as.edu.tw</code> 帳號仍未看到上述功能，代表您的帳號尚未配發此授權，<strong>有需要請聯絡貴所／中心資訊單位協助分配授權</strong>。</p>`,
