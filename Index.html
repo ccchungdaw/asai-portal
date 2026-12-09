@@ -332,7 +332,7 @@
                 const m = item.title.match(/^【([^】]+)】(.*)$/);
                 const badge = m ? m[1] : '';
                 const cleanTitle = m ? m[2] : item.title;
-                const badgeCls = badge.includes('個人版') ? 'ed-pro' : ((badge.includes('比較') || badge.includes('總覽')) ? 'ed-cmp' : 'ed-edu');
+                const badgeCls = badge.includes('個人版') ? 'ed-pro' : ((badge.includes('比較') || badge.includes('總覽') || badge.includes('一般 GWS')) ? 'ed-cmp' : 'ed-edu');
                 const covCls = item.id === 'SEC4-02' ? 'cov-3b' : ('cov-' + SECTIONS.indexOf(item.category));
                 return `
                 <article class="card" onclick="openDetail('${escapeHtml(item.id)}')">

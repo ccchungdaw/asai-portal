@@ -238,7 +238,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'asai_portal_reorg_v35';
+    const STORAGE_KEY = 'asai_portal_reorg_v36';
     const SECTIONS = [
       '1. 本院 AI 資源總覽',
       '2. 雲端 AI 服務與應用',
@@ -516,7 +516,7 @@
       },
       {
         id: 'SEC1-05B', category: SECTIONS[2], status: '發布',
-        title: '【教育版｜本院】Gmail & Google Chat 中的 Gemini：信件摘要與智慧擬稿',
+        title: '【需 AI Pro 授權】Gmail & Google Chat 中的 Gemini：信件摘要與智慧擬稿',
         summary: '獨立介紹 Gmail「幫我寫 (Help me write)」、長討論串 AI Overview 摘要，以及 Google Chat 跨區搜尋與對話整理。',
         contentHtml: `<h4>一、Gmail / Chat 智慧溝通流程圖</h4>
           <svg viewBox="0 0 680 100" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
@@ -543,7 +543,7 @@
       },
       {
         id: 'SEC1-05C', category: SECTIONS[2], status: '發布',
-        title: '【教育版｜本院】Google Docs & Drive 中的 Gemini：跨文件撰稿與知識檢索',
+        title: '【需 AI Pro 授權】Google Docs & Drive 中的 Gemini：跨文件撰稿與知識檢索',
         summary: '介紹 Docs「幫我寫」、風格語氣統一（150 次/月），以及 Ask Gemini in Drive 跨資料夾問答與文件引用。',
         contentHtml: `<h4>一、跨文件引用撰稿流程圖</h4>
           <svg viewBox="0 0 680 100" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
@@ -569,7 +569,7 @@
       },
       {
         id: 'SEC1-05D', category: SECTIONS[2], status: '發布',
-        title: '【教育版｜本院】Google Sheets 中的 Gemini：=AI() 函式與 Canvas 儀表板',
+        title: '【需 AI Pro 授權】Google Sheets 中的 Gemini：=AI() 函式與 Canvas 儀表板',
         summary: '教育版解鎖 25,000 次/月 Sheets AI 函式請求，支援儲存格自然語言分類、摘要與 Sheets Canvas 互動儀表板。',
         contentHtml: `<h4>一、Sheets =AI() 批次處理圖解</h4>
           <svg viewBox="0 0 680 100" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
@@ -592,7 +592,7 @@
       },
       {
         id: 'SEC1-05E', category: SECTIONS[2], status: '發布',
-        title: '【教育版｜本院】Google Slides & Google Vids：簡報生成與 AI 影片製作',
+        title: '【需 AI Pro 授權】Google Slides & Google Vids：簡報生成與 AI 影片製作',
         summary: '教育版每月可生成 500 頁 AI 簡報與 300 張專屬配圖，並可透過 Google Vids 將研究報告轉為教學與宣傳短片。',
         contentHtml: `<h4>一、研究報告轉簡報／教學影片圖解</h4>
           <svg viewBox="0 0 680 100" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
@@ -618,7 +618,7 @@
       },
       {
         id: 'SEC1-05F', category: SECTIONS[2], status: '發布',
-        title: '【教育版｜本院】Google Meet 會議筆記 & Workspace Studio 自動化',
+        title: '【需 AI Pro 授權】Google Meet 會議筆記 & Workspace Studio 自動化',
         summary: '介紹 Meet「幫我記筆記（Take notes for me）」自動產出逐字稿與待辦，以及 Workspace Studio 無程式碼工作流。',
         contentHtml: `<h4>一、Meet 自動會議記錄與自動化流程圖</h4>
           <svg viewBox="0 0 680 100" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
@@ -644,7 +644,7 @@
       },
       {
         id: 'SEC1-05G', category: SECTIONS[2], status: '發布',
-        title: '【教育版｜本院】Google Classroom 中的 Gemini：課程設計與工作坊管理',
+        title: '【需 AI Pro 授權】Google Classroom 中的 Gemini：課程設計與工作坊管理',
         summary: '介紹教育版專屬 Google Classroom AI 功能：教案與評量題庫生成、課程教材導引提示詞，以及院內工作坊學員管理案例。',
         contentHtml: `<h4>一、Google Classroom + Gemini 工作坊流程圖</h4>
           <svg viewBox="0 0 680 100" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
@@ -763,7 +763,7 @@ node scripts/db-migrate.js
       },
       {
         id: 'SEC3-01', category: SECTIONS[2], status: '發布',
-        title: 'GWS 常見應用與 Google Apps Script 實戰專頁（完整教學）',
+        title: '【一般 GWS 即可用】GWS 常見應用與 Google Apps Script 實戰專頁（完整教學）',
         summary: '直接開啟獨立完整指南頁：收錄兩項院內 GAS 示範服務，以及信件合併、範本轉 PDF、定時提醒與附件歸檔等四大完整腳本。',
         contentHtml: `<p>點擊 <a href="gws-apps.html" target="_blank" rel="noopener">開啟 GWS 常見應用完整專頁 ↗</a> 即可瀏覽 4 大可複製的 Google Apps Script 程式碼與 3 步驟部署說明，或直接開啟下列院內示範服務：</p>
           <ul>
@@ -775,7 +775,7 @@ node scripts/db-migrate.js
       },
       {
         id: 'SEC3-02', category: SECTIONS[2], status: '發布',
-        title: '院內 Google Apps Script 實務應用（示範服務 1 & 2）',
+        title: '【一般 GWS 即可用】院內 Google Apps Script 實務應用（示範服務 1 & 2）',
         summary: '體驗本處/院內建置之 Google Apps Script 網頁應用範例（需登入 @as.edu.tw 帳號）。',
         contentHtml: `<p>透過 <a href="https://developers.google.com/apps-script" target="_blank" rel="noopener">Google Apps Script ↗</a> 串接 Sheets、Drive 與 Gmail，無須額外主機即可打造內部自動化小工具：</p>
           <ul>
@@ -788,7 +788,7 @@ node scripts/db-migrate.js
       },
       {
         id: 'SEC3-03', category: SECTIONS[2], status: '發布',
-        title: 'GWS 實戰案例：研習證明自動產製 & ASAI 專區 CMS 後台',
+        title: '【一般 GWS 即可用】GWS 實戰案例：研習證明自動產製 & ASAI 專區 CMS 後台',
         summary: '以中研院實際場景為例：從 Google 表單報名自動寄發 PDF 研習證明，以及用 Sheets + GAS 打造免主機資訊專區。',
         contentHtml: `<h4>自動發證工作流架構圖</h4>
           <svg viewBox="0 0 680 104" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
@@ -816,7 +816,7 @@ node scripts/db-migrate.js
       },
       {
         id: 'SEC3-04', category: SECTIONS[2], status: '發布',
-        title: 'Looker Studio（原 Data Studio）實戰：串接 Sheets 打造互動儀表板',
+        title: '【一般 GWS 即可用】Looker Studio（原 Data Studio）實戰：串接 Sheets 打造互動儀表板',
         summary: '免費將 Google Sheets 統計表（如課程人數、ASAI 月用量）轉為互動式視覺化報表，並可直接嵌入 Google Sites。',
         contentHtml: `<h4>一、Data Studio / Looker Studio 報表架構圖</h4>
           <svg viewBox="0 0 680 100" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
@@ -842,7 +842,7 @@ node scripts/db-migrate.js
       },
       {
         id: 'SEC3-05', category: SECTIONS[2], status: '發布',
-        title: 'Google Workspace Studio / Workflow 自動化範例：跨應用串接實務',
+        title: '【需 AI Pro 授權／一般 GWS 寫腳本】Google Workspace Studio / Workflow 自動化範例',
         summary: '示範免寫程式的 Google Workflow 自動化：收信自動摘要、表單報名建日曆與定期彙報至 Chat 群組。',
         contentHtml: `<h4>一、跨應用 Workflow 自動化示意圖</h4>
           <svg viewBox="0 0 680 100" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
@@ -869,7 +869,7 @@ node scripts/db-migrate.js
       },
       {
         id: 'SEC3-06', category: SECTIONS[2], status: '發布',
-        title: 'Google Calendar 智慧排程與預約頁面：整合 Meet 與自動提醒',
+        title: '【一般 GWS 即可用】Google Calendar 智慧排程與預約頁面：整合 Meet 與自動提醒',
         summary: '利用 Appointment Schedules 建立線上預約頁面，並搭配 Apps Script 與 AI 自動整理每日行程與會議邀請。',
         contentHtml: `<h4>一、Calendar 預約與自動化流程圖</h4>
           <svg viewBox="0 0 680 100" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
@@ -895,7 +895,7 @@ node scripts/db-migrate.js
       },
       {
         id: 'SEC3-07', category: SECTIONS[2], status: '發布',
-        title: 'AppSheet 無程式碼應用開發 × Gemini AI：Sheets 秒變行動 App',
+        title: '【一般 GWS 即可用｜AI 需授權】AppSheet 無程式碼開發 × Gemini AI',
         summary: '無須撰寫前端程式，直接將 Google Sheets 轉換為設備巡檢、儀器借用或盤點 App，並整合 Gemini AI 自動填表。',
         contentHtml: `<h4>一、AppSheet × Gemini 無程式碼開發圖解</h4>
           <svg viewBox="0 0 680 100" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
@@ -921,7 +921,7 @@ node scripts/db-migrate.js
       },
       {
         id: 'SEC3-08', category: SECTIONS[2], status: '發布',
-        title: 'Google Sites 院內入口網站建置：嵌入 GAS、Looker Studio 與 Drive',
+        title: '【一般 GWS 即可用】Google Sites 院內入口網站建置：嵌入 GAS、Looker Studio 與 Drive',
         summary: '免架設主機快速打造跨處室資訊專區（如本 ASAI 專區），支援院內網域權限控管與多種 GWS 元件無縫嵌入。',
         contentHtml: `<h4>一、Google Sites 一站式整合架構圖</h4>
           <svg viewBox="0 0 680 100" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
@@ -1163,7 +1163,7 @@ with open('/content/drive/MyDrive/paper_summary.csv', 'w', newline='', encoding=
       },
       {
         id: 'SEC5-06', category: SECTIONS[2], status: '發布',
-        title: 'Gemini × GWS 自動化整合：AppSheet AI、GAS Gemini 與 Calendar 連動',
+        title: '【需 AI Pro 授權】Gemini × GWS 自動化整合：AppSheet AI、GAS Gemini 與 Calendar 連動',
         summary: '展示如何將 Google AI 融入日常自動化：AppSheet AI 單據辨識、Apps Script Gemini 生碼與 Calendar 行程摘要。',
         contentHtml: `<h4>一、AI 驅動自動化工具矩陣</h4>
           <table>
@@ -1458,7 +1458,7 @@ print(resp.json()["choices"][0]["message"]["content"])</code></pre>
                 const m = item.title.match(/^【([^】]+)】(.*)$/);
                 const badge = m ? m[1] : '';
                 const cleanTitle = m ? m[2] : item.title;
-                const badgeCls = badge.includes('個人版') ? 'ed-pro' : ((badge.includes('比較') || badge.includes('總覽')) ? 'ed-cmp' : 'ed-edu');
+                const badgeCls = badge.includes('個人版') ? 'ed-pro' : ((badge.includes('比較') || badge.includes('總覽') || badge.includes('一般 GWS')) ? 'ed-cmp' : 'ed-edu');
                 const covCls = item.id === 'SEC4-02' ? 'cov-3b' : ('cov-' + SECTIONS.indexOf(item.category));
                 return `
                 <article class="card" onclick="openDetail('${escapeHtml(item.id)}')">
