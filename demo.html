@@ -168,7 +168,7 @@
     <div class="container">
       <div class="eyebrow">ACADEMIA SINICA · AI 資源中心</div>
       <h1>ASAI 專區｜AI 工具與服務指南</h1>
-      <p class="hero-sub">整合工具介紹、操作教學、服務資訊與課程活動，協助院內同仁快速掌握與運用各項 AI 資源。</p>
+      <p class="hero-sub">整合院內落地 AI 服務（ASAI / AS API）、開源工具、授權雲端 AI（GWS / Gemini）與開發者生態，協助同仁一站掌握多元 AI 資源。</p>
       <div class="search-wrap">
         <svg class="search-icon" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input type="text" id="searchInput" class="search-input" placeholder="搜尋工具、教學、Skills 或課程關鍵字..." oninput="renderSections()" />
@@ -230,13 +230,13 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'asai_portal_8sec_v29';
+    const STORAGE_KEY = 'asai_portal_8sec_v30';
     const SECTIONS = [
       '1. Google AI Pro for Education 功能與操作指引',
       '2. 本處 Open Source 工具介紹',
       '3. GWS 常見應用介紹',
       '4. Antigravity 使用教學',
-      '5. Google 各種 AI 應用介紹',
+      '5. 通用 AI 開發與生態工具介紹',
       '6. GWS 最新功能與更新資訊',
       '7. 院內 AI 課程與活動資訊',
       '8. 院內計算資源與 ASAI / AS API 應用範例'
@@ -1069,6 +1069,22 @@ with open('/content/drive/MyDrive/paper_summary.csv', 'w', newline='', encoding=
           </table>`,
         primaryLinkLabel: '開啟 AppSheet', primaryLinkUrl: 'https://www.appsheet.com/',
         secondaryLinkLabel: 'Apps Script 文件', secondaryLinkUrl: 'https://developers.google.com/apps-script'
+      },
+      {
+        id: 'SEC5-07', category: SECTIONS[4], status: '發布',
+        title: '開源與地端 AI 生態系：Hugging Face、vLLM / Ollama 與 MCP 協議',
+        summary: '除了雲端商業模型，院內研究亦可搭配 Hugging Face 開源模型、vLLM/Ollama 地端推論與 MCP 工具協議，打造自主可控的研究環境。',
+        contentHtml: `<h4>一、院內多元 AI 技術生態選型</h4>
+          <table>
+            <thead><tr><th>生態工具 / 標準</th><th>核心定位</th><th>適用院內場景</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Hugging Face 生態</strong></td><td>全球最大開源模型、資料集與權重庫</td><td>下載生醫、多語、視覺開源模型於 Colab A100 或院內 GPU 微調與推論（<a href="https://huggingface.co/" target="_blank" rel="noopener">Hugging Face ↗</a>）。</td></tr>
+              <tr><td><strong>vLLM / Ollama</strong></td><td>高效能地端 LLM 部署與 OpenAI 相容介面</td><td>將開源權重（如 Gemma / Llama / Qwen）部署於實驗室主機或對接 <a href="https://api.ascs.sinica.edu.tw/main/" target="_blank" rel="noopener">院內 AS API ↗</a>。</td></tr>
+              <tr><td><strong>MCP (Model Context Protocol)</strong></td><td>跨模型與工具的開放標準協議</td><td>讓 AI 代理安全連接資料庫、試算表或內部 API，不綁定單一廠商（<a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">MCP 規範 ↗</a>）。</td></tr>
+            </tbody>
+          </table>`,
+        primaryLinkLabel: 'Hugging Face', primaryLinkUrl: 'https://huggingface.co/',
+        secondaryLinkLabel: 'MCP 開放標準', secondaryLinkUrl: 'https://modelcontextprotocol.io/'
       },
       {
         id: 'SEC6-01', category: SECTIONS[5], status: '發布',
