@@ -56,7 +56,15 @@ function setupSheet() {
           <tr><td><strong>Gemini Notebook 來源上限</strong></td><td>50 個來源 / 本</td><td>300 個來源 / 本</td><td><strong>400 個來源 / 本</strong></td></tr>
           <tr><td><strong>資料隱私與訓練保護</strong></td><td colspan="3">受教育／企業級資料保護規範，院內資料<strong>不會</strong>用於訓練公開模型</td></tr>
         </tbody>
-      </table>`,
+      </table>
+      <h4>二、如何識別自己的 GWS 帳號已綁定 Google AI Pro for Education 授權？</h4>
+      <p>請先確認瀏覽器已登入<strong>中央研究院 GWS 帳號（<code>@as.edu.tw</code>）</strong>，並檢查下列 3 處特徵：</p>
+      <ol>
+        <li><strong>Gemini 網頁版（<a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com ↗</a>）：</strong>模型選單可使用旗艦推理／Pro 模型與 <strong>Deep Research</strong>，且介面顯示受機構資料保護（不會跳出個人版升級付費按鈕）。</li>
+        <li><strong>Gmail / Docs / Sheets 編輯器：</strong>畫面右上角或工具列出現 <strong>「詢問 Gemini（Ask Gemini）」星號圖示</strong>，且 Google Sheets 可直接輸入 <code>=AI()</code> 智慧函式。</li>
+        <li><strong>Google Meet 會議室：</strong>右上角出現 <strong>「幫我記筆記（Take notes for me）」</strong> 圖示。</li>
+      </ol>
+      <p><strong>💡 授權申請提醒：</strong>若確認已登入院內 <code>@as.edu.tw</code> 帳號仍未看到上述功能，代表您的帳號尚未配發此授權，<strong>有需要請聯絡貴所／中心資訊單位協助分配授權</strong>。</p>`,
       '', '官方方案說明', 'https://edu.google.com/workspace-for-education/add-ons/gemini/', '', '', '2026-11-26', '發布'
     ],
     [
