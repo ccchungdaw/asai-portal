@@ -230,7 +230,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'asai_portal_8sec_v28';
+    const STORAGE_KEY = 'asai_portal_8sec_v29';
     const SECTIONS = [
       '1. Google AI Pro for Education 功能與操作指引',
       '2. 本處 Open Source 工具介紹',
@@ -761,6 +761,84 @@ node scripts/db-migrate.js
         secondaryLinkLabel: 'Apps Script 自動化', secondaryLinkUrl: 'https://developers.google.com/apps-script'
       },
       {
+        id: 'SEC3-06', category: SECTIONS[2], status: '發布',
+        title: 'Google Calendar 智慧排程與預約頁面：整合 Meet 與自動提醒',
+        summary: '利用 Appointment Schedules 建立線上預約頁面，並搭配 Apps Script 與 AI 自動整理每日行程與會議邀請。',
+        contentHtml: `<h4>一、Calendar 預約與自動化流程圖</h4>
+          <svg viewBox="0 0 680 100" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
+            <rect x="16" y="22" width="184" height="54" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+            <text x="108" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">建立預約時段頁面</text>
+            <text x="108" y="62" text-anchor="middle" font-size="10" fill="#475569">自動避開既定會議衝突</text>
+            <path d="M206 49 H242" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="246" y="22" width="192" height="54" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="342" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">自動產生 Meet 連結</text>
+            <text x="342" y="62" text-anchor="middle" font-size="10" fill="#475569">發送確認信與行前提醒</text>
+            <path d="M444 49 H480" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="484" y="22" width="180" height="54" rx="10" fill="#faf5ff" stroke="#9333ea"/>
+            <text x="574" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#6b21a8">GAS / Gemini 連動</text>
+            <text x="574" y="62" text-anchor="middle" font-size="10" fill="#475569">每日行程早報・會後筆記</text>
+          </svg>
+          <h4>二、院內實務應用</h4>
+          <ul>
+            <li><strong>諮詢／儀器預約：</strong>使用 Calendar「預約時段（Appointment Schedules）」開放同仁線上預約諮詢，省去來回信件對時間（<a href="https://support.google.com/calendar/answer/10729749" target="_blank" rel="noopener">預約時段教學 ↗</a>）。</li>
+            <li><strong>報名連動日曆：</strong>表單送出後由 GAS 呼叫 <code>CalendarApp</code> 自動寫入與會者行事曆並寄送提醒。</li>
+          </ul>`,
+        primaryLinkLabel: '開啟 Google Calendar', primaryLinkUrl: 'https://calendar.google.com/',
+        secondaryLinkLabel: '預約時段教學', secondaryLinkUrl: 'https://support.google.com/calendar/answer/10729749'
+      },
+      {
+        id: 'SEC3-07', category: SECTIONS[2], status: '發布',
+        title: 'AppSheet 無程式碼應用開發 × Gemini AI：Sheets 秒變行動 App',
+        summary: '無須撰寫前端程式，直接將 Google Sheets 轉換為設備巡檢、儀器借用或盤點 App，並整合 Gemini AI 自動填表。',
+        contentHtml: `<h4>一、AppSheet × Gemini 無程式碼開發圖解</h4>
+          <svg viewBox="0 0 680 100" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
+            <rect x="16" y="22" width="184" height="54" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="108" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Google Sheets 資料表</text>
+            <text x="108" y="62" text-anchor="middle" font-size="10" fill="#475569">設備清單 / 借用紀錄</text>
+            <path d="M206 49 H242" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="246" y="22" width="192" height="54" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+            <text x="342" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">AppSheet + Gemini 建置</text>
+            <text x="342" y="62" text-anchor="middle" font-size="10" fill="#475569">自然語言生成介面與流程</text>
+            <path d="M444 49 H480" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="484" y="22" width="180" height="54" rx="10" fill="#fefce8" stroke="#eab308"/>
+            <text x="574" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">手機／網頁即時應用</text>
+            <text x="574" y="62" text-anchor="middle" font-size="10" fill="#475569">拍照辨識・條碼・簽核通知</text>
+          </svg>
+          <h4>二、院內應用案例</h4>
+          <ul>
+            <li><strong>設備巡檢與財產盤點：</strong>同仁用手機開啟 AppSheet 掃描條碼或拍照，資料即時回寫 Google Sheets。</li>
+            <li><strong>Gemini in AppSheet：</strong>可用自然語言描述需求直接生成 App 架構，或啟用 AI 文件擷取自動辨識單據欄位（<a href="https://support.google.com/appsheet/" target="_blank" rel="noopener">AppSheet 官方文件 ↗</a>）。</li>
+          </ul>`,
+        primaryLinkLabel: '開啟 AppSheet', primaryLinkUrl: 'https://www.appsheet.com/',
+        secondaryLinkLabel: 'AppSheet 說明中心', secondaryLinkUrl: 'https://support.google.com/appsheet/'
+      },
+      {
+        id: 'SEC3-08', category: SECTIONS[2], status: '發布',
+        title: 'Google Sites 院內入口網站建置：嵌入 GAS、Looker Studio 與 Drive',
+        summary: '免架設主機快速打造跨處室資訊專區（如本 ASAI 專區），支援院內網域權限控管與多種 GWS 元件無縫嵌入。',
+        contentHtml: `<h4>一、Google Sites 一站式整合架構圖</h4>
+          <svg viewBox="0 0 680 100" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
+            <rect x="16" y="22" width="184" height="54" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+            <text x="108" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">GAS Web App / 表單</text>
+            <text x="108" y="62" text-anchor="middle" font-size="10" fill="#475569">透過網址或內嵌碼嵌入</text>
+            <path d="M206 49 H242" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="246" y="22" width="192" height="54" rx="10" fill="#0f172a"/>
+            <text x="342" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Google Sites 入口網</text>
+            <text x="342" y="62" text-anchor="middle" font-size="10" fill="#38bdf8">僅限 @as.edu.tw 或公開</text>
+            <path d="M444 49 H480" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="484" y="22" width="180" height="54" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="574" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Looker Studio &amp; Drive</text>
+            <text x="574" y="62" text-anchor="middle" font-size="10" fill="#475569">即時統計圖表與教材清冊</text>
+          </svg>
+          <h4>二、建置與整合要點</h4>
+          <ul>
+            <li><strong>雙向嵌入彈性：</strong>支援「插入 → 內嵌 → 透過網址」（嵌入 <code>Code.gs</code> 部署之 Web App）或「內嵌程式碼」（直接貼入單頁 HTML）。</li>
+            <li><strong>權限控管：</strong>可設定僅限中央研究院網域登入瀏覽，確保內部文件與儀表板安全（<a href="https://support.google.com/sites/" target="_blank" rel="noopener">Google Sites 教學 ↗</a>）。</li>
+          </ul>`,
+        primaryLinkLabel: '開啟 Google Sites', primaryLinkUrl: 'https://sites.google.com/',
+        secondaryLinkLabel: 'Sites 說明中心', secondaryLinkUrl: 'https://support.google.com/sites/'
+      },
+      {
         id: 'SEC4-01', category: SECTIONS[3], status: '發布',
         title: 'Antigravity 核心功能與自動 Coding 流程介紹',
         summary: '介紹 Agent Manager、自然語言自動寫程式、終端機除錯、內建瀏覽器驗證與 Diff 審查機制。',
@@ -975,6 +1053,22 @@ with open('/content/drive/MyDrive/paper_summary.csv', 'w', newline='', encoding=
           <p>切換「變更執行階段類型 → GPU (A100)」後，安裝 <code>transformers accelerate</code> 即可直接載入開源模型進行視覺／語音推論或 LoRA 微調，結果存回 <code>/content/drive/MyDrive/</code>。</p>`,
         primaryLinkLabel: '開啟 Google Colab', primaryLinkUrl: 'https://colab.research.google.com/',
         secondaryLinkLabel: 'AI Studio 取得金鑰', secondaryLinkUrl: 'https://aistudio.google.com/'
+      },
+      {
+        id: 'SEC5-06', category: SECTIONS[4], status: '發布',
+        title: 'Gemini × GWS 自動化整合：AppSheet AI、GAS Gemini 與 Calendar 連動',
+        summary: '展示如何將 Google AI 融入日常自動化：AppSheet AI 單據辨識、Apps Script Gemini 生碼與 Calendar 行程摘要。',
+        contentHtml: `<h4>一、AI 驅動自動化工具矩陣</h4>
+          <table>
+            <thead><tr><th>整合組合</th><th>AI 能力</th><th>實際自動化場景</th></tr></thead>
+            <tbody>
+              <tr><td><strong>AppSheet × Gemini</strong></td><td>自然語言建置 App、AI 文件擷取</td><td>拍照上傳報修／單據照片 → AI 自動填寫欄位並寫入 Sheets 通知主管。</td></tr>
+              <tr><td><strong>Apps Script × Gemini</strong></td><td>編輯器內建 Gemini 側邊欄</td><td>白話文生成 GAS 腳本，自動串接 Calendar 預約通知與 Gmail 提醒。</td></tr>
+              <tr><td><strong>Workspace Studio × Gemini</strong></td><td>跨應用條件觸發與摘要</td><td>自動彙整每日行事曆與信件待辦，定時推播至 Google Chat。</td></tr>
+            </tbody>
+          </table>`,
+        primaryLinkLabel: '開啟 AppSheet', primaryLinkUrl: 'https://www.appsheet.com/',
+        secondaryLinkLabel: 'Apps Script 文件', secondaryLinkUrl: 'https://developers.google.com/apps-script'
       },
       {
         id: 'SEC6-01', category: SECTIONS[5], status: '發布',
