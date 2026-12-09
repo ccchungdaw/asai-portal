@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASAI 專區｜中央研究院 AI 資源入口</title>
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --ink-muted: #94a3b8;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 32px -8px rgba(15, 23, 42, 0.1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hero {
+      background: radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.09), transparent 45%),
+                  radial-gradient(circle at 15% 85%, rgba(13, 148, 136, 0.07), transparent 45%), #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 40px 24px 30px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-block; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.08em;
+      color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(1.65rem, 3vw, 2.25rem); font-weight: 700; letter-spacing: -0.02em; }
+    .hero-sub { margin: 0 0 20px; font-size: 0.98rem; color: var(--ink-soft); max-width: 640px; }
+    .search-wrap { position: relative; max-width: 480px; }
+    .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--ink-muted); pointer-events: none; }
+    .search-input {
+      width: 100%; padding: 11px 16px 11px 42px; border: 1px solid var(--border);
+      border-radius: 12px; font-size: 0.94rem; background: #f8fafc; outline: none; transition: all 0.2s;
+    }
+    .search-input:focus { background: #fff; border-color: rgba(37, 99, 235, 0.45); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08); }
+
+    .nav-bar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(248, 249, 251, 0.9); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 10px 24px;
+    }
+    .pills { max-width: 1120px; margin: 0 auto; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      white-space: nowrap; padding: 6px 14px; border-radius: 999px; border: none;
+      background: transparent; color: var(--ink-soft); font-size: 0.86rem; font-weight: 500; cursor: pointer;
+    }
+    .pill:hover { color: var(--ink); background: rgba(15, 23, 42, 0.05); }
+    .pill.active { background: var(--ink); color: #fff; }
+
+    .main { max-width: 1120px; margin: 28px auto 64px; padding: 0 24px; }
+    .sec-block { margin-bottom: 46px; scroll-margin-top: 70px; }
+    .sec-header { border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 20px; }
+    .sec-title { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--ink); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+      justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; cursor: pointer;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: rgba(37, 99, 235, 0.25); }
+    .card-cover {
+      width: 100%; height: 148px; overflow: hidden; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; background: #f8fafc;
+    }
+    .card-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .card-cover svg { width: 100%; height: 100%; display: block; }
+    .card-body { padding: 20px 22px 16px; flex: 1; }
+    .edition-pill {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 9px;
+      border-radius: 999px; margin-bottom: 8px; letter-spacing: 0.02em;
+    }
+    .ed-edu { background: #dcfce7; color: #166534; }
+    .ed-pro { background: #f3e8ff; color: #6b21a8; }
+    .ed-cmp { background: #e2e8f0; color: #334155; }
+    .card h3 { margin: 0 0 8px; font-size: 1.06rem; font-weight: 650; line-height: 1.45; }
+    .card p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+    .card-actions {
+      display: flex; align-items: center; gap: 14px; padding: 12px 22px 16px;
+      border-top: 1px solid var(--border); font-size: 0.85rem; font-weight: 600;
+    }
+    .link-read { color: var(--ink); }
+    .link-ext { color: var(--accent); text-decoration: none; margin-left: auto; }
+    .link-ext:hover { text-decoration: underline; }
+
+    .footer {
+      max-width: 1120px; margin: 0 auto 40px; padding: 18px 24px 0;
+      border-top: 1px solid var(--border); display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; color: var(--ink-muted);
+    }
+    .text-btn { background: none; border: none; padding: 0; color: var(--ink-muted); font-size: 0.82rem; cursor: pointer; text-decoration: underline; }
+    .text-btn:hover { color: var(--ink); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 18px; max-width: 780px; width: 100%; max-height: 86vh;
+      overflow-y: auto; padding: 28px 32px; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2); position: relative;
+    }
+    .modal-close {
+      position: sticky; top: 0; float: right; background: #f1f5f9; border: none;
+      width: 32px; height: 32px; border-radius: 50%; font-size: 1.2rem; color: var(--ink-soft); cursor: pointer;
+    }
+    .modal-body { font-size: 0.95rem; color: #334155; }
+    .modal-body table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.88rem; }
+    .modal-body th, .modal-body td { border: 1px solid #e2e8f0; padding: 9px 12px; text-align: left; }
+    .modal-body th { background: #f8fafc; }
+    .modal-body code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.86em; }
+    .modal-body pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 10px; overflow: auto; font-size: 0.84rem; line-height: 1.5; }
+    .modal-body pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+    .btn-pill {
+      display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px;
+      font-size: 0.86rem; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--accent);
+    }
+    .btn-pill-fill { background: var(--accent); color: #fff; }
+    .btn-pill-ghost { background: #fff; color: var(--accent); }
+
+    .admin-tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+    .admin-tab { padding: 6px 14px; border-radius: 8px; border: none; background: #f1f5f9; cursor: pointer; font-weight: 600; font-size: 0.86rem; }
+    .admin-tab.active { background: var(--ink); color: #fff; }
+    .admin-list { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .admin-list th, .admin-list td { border-bottom: 1px solid #e2e8f0; padding: 8px 6px; text-align: left; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 0.9rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } .modal { padding: 22px 18px; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">ACADEMIA SINICA · AI 資源中心</div>
+      <h1>ASAI 專區｜AI 工具與服務指南</h1>
+      <p class="hero-sub">整合工具介紹、操作教學、服務資訊與課程活動，協助院內同仁快速掌握與運用各項 AI 資源。</p>
+      <div class="search-wrap">
+        <svg class="search-icon" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="搜尋工具、教學、Skills 或課程關鍵字..." oninput="renderSections()" />
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar"><div class="pills" id="navPills"></div></nav>
+  <main class="main" id="sectionsContainer"><div style="text-align:center;padding:48px;color:#64748b;">載入專區資料中...</div></main>
+
+  <footer class="footer">
+    <span>中央研究院 ASAI 資源專區</span>
+    <div id="adminFooter" style="display:none;gap:14px;">
+      <button class="text-btn" onclick="openAdminModal()">後台管理（新增／維護資訊）</button>
+      <a class="text-btn" id="sheetLinkBtn" href="#" target="_blank">開啟試算表</a>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal('detailModal')">
+    <div class="modal"><button class="modal-close" onclick="closeModal('detailModal')">&times;</button><div id="detailContent"></div></div>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal" onclick="if(event.target===this) closeModal('adminModal')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('adminModal')">&times;</button>
+      <h2 style="margin-top:0;">ASAI 專區後台管理</h2>
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('add', this)">＋ 新增一則資訊</button>
+        <button class="admin-tab" onclick="switchAdminTab('manage', this)">管理已上架項目</button>
+      </div>
+
+      <form id="addForm" onsubmit="submitNewItem(event)">
+        <div class="form-group"><label>所屬分區 *</label><select id="fCategory" required></select></div>
+        <div class="form-group"><label>標題 *</label><input type="text" id="fTitle" required /></div>
+        <div class="form-group"><label>摘要 *</label><textarea id="fSummary" rows="2" required></textarea></div>
+        <div class="form-group"><label>封面圖片網址（選填，留空則自動配對插圖）</label><input type="url" id="fImageUrl" placeholder="https://..." /></div>
+        <div class="form-group"><label>詳細內容（支援 HTML）</label><textarea id="fContent" rows="4"></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label>主要連結名稱</label><input type="text" id="fLink1Label" /></div>
+          <div class="form-group"><label>主要連結網址</label><input type="url" id="fLink1Url" placeholder="https://..." /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>次要連結名稱</label><input type="text" id="fLink2Label" /></div>
+          <div class="form-group"><label>次要連結網址</label><input type="url" id="fLink2Url" placeholder="https://..." /></div>
+        </div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn-pill btn-pill-ghost" onclick="closeModal('adminModal')">取消</button>
+          <button type="submit" class="btn-pill btn-pill-fill" id="submitBtn">發布上線</button>
+        </div>
+      </form>
+
+      <div id="managePane" style="display:none;">
+        <table class="admin-list">
+          <thead><tr><th>分區</th><th>標題</th><th>狀態</th><th>操作</th></tr></thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SECTIONS = [
+      '1. Google AI Pro for Education 功能與操作指引',
+      '2. 本處 Open Source 工具介紹',
+      '3. GWS 常見應用介紹',
+      '4. Antigravity 使用教學',
+      '5. 其他 AI 工具介紹',
+      '6. GWS 最新功能與更新資訊',
+      '7. 院內 AI 課程與活動資訊',
+      '8. 院內計算資源與 ASAI / AS API 應用範例'
+    ];
+    let allItems = [];
+    let activeFilter = 'ALL';
+
+    function getCoverSvg(category, id) {
+      if (id === 'SEC4-02') {
+        return `<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g4b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3e8ff"/><stop offset="100%" stop-color="#e0e7ff"/></linearGradient></defs><rect width="400" height="160" fill="url(#g4b)"/><rect x="70" y="34" width="76" height="92" rx="10" fill="#fff" stroke="#8b5cf6" stroke-width="2"/><rect x="162" y="24" width="76" height="112" rx="10" fill="#fff" stroke="#6366f1" stroke-width="2"/><rect x="254" y="34" width="76" height="92" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/><text x="200" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#4338ca">SKILL.md</text><text x="200" y="96" text-anchor="middle" font-size="10" fill="#64748b">模組化擴充技能</text><circle cx="108" cy="70" r="14" fill="#ede9fe"/><circle cx="292" cy="70" r="14" fill="#dbeafe"/></svg>`;
+      }
+      const map = {
+        [SECTIONS[0]]: `<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#dbeafe"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient></defs><rect width="400" height="160" fill="url(#g1)"/><circle cx="135" cy="80" r="38" fill="#fff" opacity="0.9"/><path d="M135 54 L142 73 L161 80 L142 87 L135 106 L128 87 L109 80 L128 73 Z" fill="#2563eb"/><rect x="195" y="48" width="130" height="16" rx="8" fill="#fff"/><rect x="195" y="74" width="95" height="14" rx="7" fill="#bfdbfe"/><rect x="195" y="98" width="110" height="14" rx="7" fill="#93c5fd"/></svg>`,
+        [SECTIONS[1]]: `<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ccfbf1"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient></defs><rect width="400" height="160" fill="url(#g2)"/><rect x="85" y="42" width="230" height="76" rx="14" fill="#fff" opacity="0.92"/><rect x="115" y="68" width="8" height="24" rx="4" fill="#0d9488"/><rect x="133" y="56" width="8" height="48" rx="4" fill="#0d9488"/><rect x="151" y="64" width="8" height="32" rx="4" fill="#14b8a6"/><rect x="169" y="52" width="8" height="56" rx="4" fill="#0d9488"/><rect x="195" y="66" width="95" height="10" rx="5" fill="#cbd5e1"/><rect x="195" y="84" width="70" height="10" rx="5" fill="#94a3b8"/></svg>`,
+        [SECTIONS[2]]: `<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#dcfce7"/><stop offset="100%" stop-color="#fef9c3"/></linearGradient></defs><rect width="400" height="160" fill="url(#g3)"/><rect x="75" y="45" width="72" height="70" rx="12" fill="#fff"/><rect x="164" y="45" width="72" height="70" rx="12" fill="#fff"/><rect x="253" y="45" width="72" height="70" rx="12" fill="#fff"/><path d="M147 80 H164 M236 80 H253" stroke="#16a34a" stroke-width="3"/><circle cx="111" cy="80" r="14" fill="#bbf7d0"/><circle cx="200" cy="80" r="14" fill="#fef08a"/><circle cx="289" cy="80" r="14" fill="#bfdbfe"/></svg>`,
+        [SECTIONS[3]]: `<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e0e7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient></defs><rect width="400" height="160" fill="url(#g4)"/><rect x="76" y="30" width="248" height="100" rx="12" fill="#0f172a"/><circle cx="96" cy="46" r="4" fill="#ef4444"/><circle cx="110" cy="46" r="4" fill="#eab308"/><circle cx="124" cy="46" r="4" fill="#22c55e"/><rect x="96" y="64" width="110" height="8" rx="4" fill="#60a5fa"/><rect x="96" y="80" width="160" height="8" rx="4" fill="#34d399"/><rect x="96" y="96" width="85" height="8" rx="4" fill="#a78bfa"/></svg>`,
+        [SECTIONS[4]]: `<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fae8ff"/><stop offset="100%" stop-color="#e0e7ff"/></linearGradient></defs><rect width="400" height="160" fill="url(#g5)"/><circle cx="140" cy="80" r="24" fill="#fff"/><circle cx="260" cy="52" r="18" fill="#fff"/><circle cx="260" cy="108" r="18" fill="#fff"/><path d="M164 74 L242 54 M164 86 L242 106" stroke="#9333ea" stroke-width="2.5"/><text x="140" y="85" text-anchor="middle" font-size="12" font-weight="700" fill="#7e22ce">API</text></svg>`,
+        [SECTIONS[5]]: `<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffedd5"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient></defs><rect width="400" height="160" fill="url(#g6)"/><rect x="95" y="40" width="210" height="80" rx="14" fill="#fff"/><circle cx="135" cy="80" r="18" fill="#fed7aa"/><path d="M135 70 V82 L143 87" stroke="#ea580c" stroke-width="2.5" fill="none"/><rect x="170" y="64" width="110" height="12" rx="6" fill="#fdba74"/><rect x="170" y="84" width="80" height="10" rx="5" fill="#fed7aa"/></svg>`,
+        [SECTIONS[6]]: `<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient></defs><rect width="400" height="160" fill="url(#g7)"/><rect x="105" y="34" width="190" height="92" rx="12" fill="#fff"/><rect x="105" y="34" width="190" height="24" rx="12" fill="#0284c7"/><rect x="125" y="72" width="42" height="36" rx="6" fill="#e0f2fe"/><rect x="179" y="72" width="96" height="12" rx="6" fill="#bae6fd"/><rect x="179" y="92" width="70" height="10" rx="5" fill="#cbd5e1"/></svg>`,
+        [SECTIONS[7]]: `<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g8" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient></defs><rect width="400" height="160" fill="url(#g8)"/><rect x="80" y="34" width="240" height="28" rx="7" fill="#0f172a"/><rect x="80" y="68" width="240" height="28" rx="7" fill="#1e293b"/><rect x="80" y="102" width="240" height="28" rx="7" fill="#334155"/><circle cx="100" cy="48" r="4" fill="#38bdf8"/><circle cx="100" cy="82" r="4" fill="#34d399"/><circle cx="100" cy="116" r="4" fill="#a78bfa"/><rect x="116" y="44" width="90" height="8" rx="4" fill="#475569"/><rect x="116" y="78" width="130" height="8" rx="4" fill="#64748b"/><rect x="116" y="112" width="110" height="8" rx="4" fill="#94a3b8"/></svg>`
+      };
+      return map[category] || map[SECTIONS[0]];
+    }
+
+    function init() {
+      renderNav();
+      document.getElementById('fCategory').innerHTML = SECTIONS.map(s => `<option value="${s}">${s}</option>`).join('');
+      google.script.run
+        .withSuccessHandler(res => {
+          allItems = res.items || [];
+          if (res.canEdit) {
+            document.getElementById('adminFooter').style.display = 'flex';
+            if (res.sheetUrl) document.getElementById('sheetLinkBtn').href = res.sheetUrl;
+          }
+          renderSections();
+        })
+        .withFailureHandler(err => {
+          document.getElementById('sectionsContainer').innerHTML = `<div style="text-align:center;padding:48px;color:#dc2626;">載入失敗：${escapeHtml(err.message)}</div>`;
+        })
+        .getPortalData();
+    }
+
+    function renderNav() {
+      const pills = [`<button class="pill ${activeFilter === 'ALL' ? 'active' : ''}" onclick="setFilter('ALL')">全部 8 大區</button>`];
+      SECTIONS.forEach(sec => pills.push(`<button class="pill ${activeFilter === sec ? 'active' : ''}" onclick="setFilter('${sec}')">${escapeHtml(sec)}</button>`));
+      document.getElementById('navPills').innerHTML = pills.join('');
+    }
+    function setFilter(val) { activeFilter = val; renderNav(); renderSections(); }
+
+    function renderSections() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const targetSections = activeFilter === 'ALL' ? SECTIONS : [activeFilter];
+      const htmlParts = [];
+
+      targetSections.forEach((sec, idx) => {
+        const list = allItems.filter(item =>
+          item.status === '發布' && item.category === sec &&
+          (!q || (item.title + ' ' + item.summary + ' ' + item.category).toLowerCase().includes(q))
+        );
+        if (q && list.length === 0) return;
+
+        htmlParts.push(`
+          <section class="sec-block" id="sec-${idx}">
+            <div class="sec-header"><h2 class="sec-title">${escapeHtml(sec)}</h2></div>
+            <div class="grid">
+              ${list.length ? list.map(item => {
+                const m = item.title.match(/^【([^】]+)】(.*)$/);
+                const badge = m ? m[1] : '';
+                const cleanTitle = m ? m[2] : item.title;
+                const badgeCls = badge.includes('個人版') ? 'ed-pro' : (badge.includes('比較') ? 'ed-cmp' : 'ed-edu');
+                return `
+                <article class="card" onclick="openDetail('${escapeHtml(item.id)}')">
+                  <div class="card-cover">
+                    ${item.imageUrl ? `<img src="${escapeHtml(item.imageUrl)}" alt="" />` : getCoverSvg(item.category, item.id)}
+                  </div>
+                  <div class="card-body">
+                    ${badge ? `<span class="edition-pill ${badgeCls}">${escapeHtml(badge)}</span>` : ''}
+                    <h3>${escapeHtml(cleanTitle)}</h3>
+                    <p>${escapeHtml(item.summary)}</p>
+                  </div>
+                  <div class="card-actions" onclick="event.stopPropagation()">
+                    <span class="link-read" onclick="openDetail('${escapeHtml(item.id)}')">閱讀內容 →</span>
+                    ${item.primaryLinkUrl ? `<a class="link-ext" href="${escapeHtml(item.primaryLinkUrl)}" target="_blank" rel="noopener">${escapeHtml(item.primaryLinkLabel || '開啟連結')} ↗</a>` : ''}
+                  </div>
+                </article>`;
+              }).join('') : `<div style="color:#94a3b8;font-size:0.9rem;">此區尚無內容，可由後台新增。</div>`}
+            </div>
+          </section>
+        `);
+      });
+
+      document.getElementById('sectionsContainer').innerHTML = htmlParts.length
+        ? htmlParts.join('')
+        : `<div style="text-align:center;padding:48px;color:#64748b;">找不到符合關鍵字的項目。</div>`;
+    }
+
+    function openDetail(id) {
+      const item = allItems.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('detailContent').innerHTML = `
+        <div style="font-size:0.8rem;font-weight:600;color:#2563eb;margin-bottom:6px;">${escapeHtml(item.category)}</div>
+        <h2 style="margin:0 0 10px;font-size:1.3rem;">${escapeHtml(item.title)}</h2>
+        <p style="color:#475569;margin-bottom:16px;">${escapeHtml(item.summary)}</p>
+        <div class="modal-body">${item.contentHtml || ''}</div>
+        <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;">
+          ${item.primaryLinkUrl ? `<a class="btn-pill btn-pill-fill" href="${escapeHtml(item.primaryLinkUrl)}" target="_blank" rel="noopener">${escapeHtml(item.primaryLinkLabel || '前往連結')} ↗</a>` : ''}
+          ${item.secondaryLinkUrl ? `<a class="btn-pill btn-pill-ghost" href="${escapeHtml(item.secondaryLinkUrl)}" target="_blank" rel="noopener">${escapeHtml(item.secondaryLinkLabel || '相關資源')} ↗</a>` : ''}
+        </div>
+      `;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function openAdminModal() { renderAdminTable(); document.getElementById('adminModal').classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function switchAdminTab(tab, btn) {
+      document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('addForm').style.display = tab === 'add' ? 'block' : 'none';
+      document.getElementById('managePane').style.display = tab === 'manage' ? 'block' : 'none';
+      if (tab === 'manage') renderAdminTable();
+    }
+
+    function renderAdminTable() {
+      document.getElementById('adminTableBody').innerHTML = allItems.map(item => `
+        <tr>
+          <td>${escapeHtml(item.category.split(' ')[0])}</td>
+          <td>${escapeHtml(item.title)}</td>
+          <td>${escapeHtml(item.status)}</td>
+          <td style="white-space:nowrap;">
+            <button class="text-btn" onclick="toggleStatus(${item.rowIndex})">${item.status === '發布' ? '下架' : '發布'}</button>
+            <button class="text-btn" style="color:#dc2626;margin-left:8px;" onclick="removeItem(${item.rowIndex})">刪除</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function submitNewItem(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true; btn.textContent = '儲存中...';
+      google.script.run
+        .withSuccessHandler(() => {
+          btn.disabled = false; btn.textContent = '發布上線';
+          document.getElementById('addForm').reset();
+          closeModal('adminModal');
+          init();
+        })
+        .withFailureHandler(err => { btn.disabled = false; btn.textContent = '發布上線'; alert('新增失敗：' + err.message); })
+        .addContentItem({
+          category: document.getElementById('fCategory').value,
+          title: document.getElementById('fTitle').value,
+          summary: document.getElementById('fSummary').value,
+          imageUrl: document.getElementById('fImageUrl').value,
+          contentHtml: document.getElementById('fContent').value,
+          primaryLinkLabel: document.getElementById('fLink1Label').value,
+          primaryLinkUrl: document.getElementById('fLink1Url').value,
+          secondaryLinkLabel: document.getElementById('fLink2Label').value,
+          secondaryLinkUrl: document.getElementById('fLink2Url').value,
+          status: '發布'
+        });
+    }
+
+    function toggleStatus(rowIndex) { google.script.run.withSuccessHandler(init).toggleItemStatus(rowIndex); }
+    function removeItem(rowIndex) { if (confirm('確定要刪除此則資訊？')) google.script.run.withSuccessHandler(init).deleteContentItem(rowIndex); }
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

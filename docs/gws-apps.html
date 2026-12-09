@@ -1,0 +1,246 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GWS 常見應用介紹｜ASAI 專區</title>
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .back-link {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .back-link:hover { color: var(--accent); }
+    .hero {
+      background: radial-gradient(circle at 85% 20%, rgba(22, 163, 74, 0.08), transparent 45%), #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 44px 24px 36px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-block; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.06em;
+      color: #15803d; background: #dcfce7; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(1.6rem, 3vw, 2.15rem); }
+    .hero p { margin: 0; color: var(--ink-soft); max-width: 680px; }
+    .main { max-width: 960px; margin: 32px auto 64px; padding: 0 24px; }
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+    .section h2 { margin: 0 0 12px; font-size: 1.28rem; }
+    .section h3 { margin: 22px 0 8px; font-size: 1.06rem; }
+    .app-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
+    .app-box {
+      border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: #f8fafc;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 16px; border-radius: 999px; font-size: 0.86rem; font-weight: 600;
+      text-decoration: none; background: var(--accent); color: #fff; width: fit-content;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .code-wrap { position: relative; margin: 12px 0 18px; }
+    pre {
+      background: #0f172a; color: #e2e8f0; padding: 16px 18px; border-radius: 12px;
+      overflow-x: auto; font-size: 0.84rem; line-height: 1.55; margin: 0;
+    }
+    .copy-btn {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px; padding: 4px 10px; font-size: 0.76rem; cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.24); }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; }
+    th, td { border: 1px solid #e2e8f0; padding: 10px 12px; text-align: left; }
+    th { background: #f8fafc; }
+    @media (max-width: 600px) { .section { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">← 返回 ASAI 專區總覽</a>
+      <span style="font-size:0.84rem;color:#64748b;">3. GWS 常見應用介紹</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">GOOGLE WORKSPACE · 自動化實務</div>
+      <h1>GWS 常見應用與 Google Apps Script 實戰指南</h1>
+      <p>整理院內實際運行的 Google Apps Script (GAS) 網頁工具，以及日常行政最實用的四大自動化腳本範本，無須自建主機即可提升作業效率。</p>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="section">
+      <h2>一、院內 Google Apps Script 實務應用範例</h2>
+      <p style="color:#475569;margin-top:0;">透過 Google Apps Script，可直接將 Google 表單、試算表、雲端硬碟與 Gmail 串接成院內專屬服務（請以 <code>@as.edu.tw</code> 帳號登入開啟）：</p>
+      <div class="app-links">
+        <div class="app-box">
+          <div>
+            <strong>院內 GAS 應用服務 1</strong>
+            <p style="margin:6px 0 0;font-size:0.88rem;color:#475569;">示範 Google Workspace 表單與資料串接之內部網頁應用。</p>
+          </div>
+          <a class="btn" href="https://script.google.com/a/macros/as.edu.tw/s/AKfycbw_CeZjH_7Q45egTFuetVpyvfzyJV-zyCYQMclEgTD4v21HngP5cNMqD_JeIg16J1XV/exec" target="_blank" rel="noopener">開啟 GAS 應用 1 ↗</a>
+        </div>
+        <div class="app-box">
+          <div>
+            <strong>院內 GAS 應用服務 2</strong>
+            <p style="margin:6px 0 0;font-size:0.88rem;color:#475569;">示範跨 GWS 服務整合與自動化行政作業流程。</p>
+          </div>
+          <a class="btn" href="https://script.google.com/a/macros/as.edu.tw/s/AKfycbzyKsOjOISrNAB2lT6kc4Gb8ucUVXyYGeyC061u2lPBpQZPU72Q9cGni5-fnA8305o/exec" target="_blank" rel="noopener">開啟 GAS 應用 2 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>二、3 步驟啟用 Google Apps Script</h2>
+      <table>
+        <thead><tr><th>步驟</th><th>操作說明</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. 開啟編輯器</strong></td><td>開啟任一 Google 試算表 → 點選上方選單「<strong>擴充功能</strong>」→「<strong>Apps Script</strong>」。</td></tr>
+          <tr><td><strong>2. 貼入腳本與儲存</strong></td><td>將下方任一範本程式碼貼入編輯器（替換模板 ID 或欄位名稱），按儲存。</td></tr>
+          <tr><td><strong>3. 執行或設定排程</strong></td><td>點擊「執行」完成首次 Google 授權，或至左側「觸發條件（鬧鐘圖示）」設定每日／每週自動執行。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>三、四大經典 GWS 自動化腳本範本</h2>
+
+      <h3>1. 自動化信件合併（Sheets + Gmail）</h3>
+      <p style="color:#475569;">讀取試算表中的姓名與 Email（A 欄姓名、B 欄信箱、C 欄狀態），自動寄發個人化通知信並回寫「已寄出」。</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">複製</button>
+        <pre><code>function sendPersonalizedEmails() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Sheet1");
+  const rows = sheet.getDataRange().getValues();
+  for (let i = 1; i &lt; rows.length; i++) {
+    const [name, email, status] = rows[i];
+    if (status !== "已寄出" &amp;&amp; email) {
+      GmailApp.sendEmail(
+        email,
+        `${name} 您好，活動行前通知`,
+        `${name} 同仁您好：\n\n提醒您準時參加本週研習活動。\n\n敬祝 研安`
+      );
+      sheet.getRange(i + 1, 3).setValue("已寄出");
+    }
+  }
+}</code></pre>
+      </div>
+
+      <h3>2. Google Doc 範本自動轉 PDF 並歸檔（Sheets + Docs + Drive）</h3>
+      <p style="color:#475569;">將試算表選取列的資料套入 Google Doc 範本（如證明書、通知單），自動轉存為 PDF 並寫回連結。</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">複製</button>
+        <pre><code>function generatePDFFromTemplate() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const row = sheet.getActiveRange().getRow();
+  const name = sheet.getRange(row, 1).getValue();
+  const item = sheet.getRange(row, 2).getValue();
+
+  const templateFile = DriveApp.getFileById("YOUR_DOC_TEMPLATE_ID");
+  const targetFolder = DriveApp.getFolderById("YOUR_DRIVE_FOLDER_ID");
+  const tempFile = templateFile.makeCopy(`暫存_${name}`, targetFolder);
+
+  const doc = DocumentApp.openById(tempFile.getId());
+  const body = doc.getBody();
+  body.replaceText("{{Name}}", name);
+  body.replaceText("{{Item}}", item);
+  doc.saveAndClose();
+
+  const pdfFile = targetFolder.createFile(tempFile.getAs("application/pdf")).setName(`${name}_證明.pdf`);
+  tempFile.setTrashed(true);
+  sheet.getRange(row, 3).setValue(pdfFile.getUrl());
+}</code></pre>
+      </div>
+
+      <h3>3. 定時檢查與異常提醒（Triggers + Gmail）</h3>
+      <p style="color:#475569;">搭配時間觸發器每日定時掃描庫存或待辦數量，低於門檻時自動寄信提醒承辦人。</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">複製</button>
+        <pre><code>function checkInventoryLevels() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Inventory");
+  const data = sheet.getDataRange().getValues();
+  const alerts = [];
+  for (let i = 1; i &lt; data.length; i++) {
+    if (Number(data[i][1]) &lt; 5) alerts.push(`${data[i][0]}（剩餘：${data[i][1]}）`);
+  }
+  if (alerts.length &gt; 0) {
+    GmailApp.sendEmail("admin@as.edu.tw", "⚠️ 低庫存／待補件提醒", alerts.join("\n"));
+  }
+}</code></pre>
+      </div>
+
+      <h3>4. Gmail 郵件附件自動歸檔至 Drive（Gmail + Drive）</h3>
+      <p style="color:#475569;">自動搜尋特定標籤的未讀信件，將 PDF 或報表附件自動存入指定雲端硬碟資料夾並標為已讀。</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">複製</button>
+        <pre><code>function saveEmailAttachmentsToDrive() {
+  const threads = GmailApp.search('label:Invoices has:attachment is:unread');
+  const folder = DriveApp.getFolderById("YOUR_DRIVE_FOLDER_ID");
+  threads.forEach(thread =&gt; {
+    thread.getMessages().forEach(msg =&gt; {
+      msg.getAttachments().forEach(att =&gt; folder.createFile(att));
+      msg.markRead();
+    });
+  });
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function copyCode(btn) {
+      const code = btn.nextElementSibling.innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = '已複製';
+        setTimeout(() => { btn.textContent = '複製'; }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>
+

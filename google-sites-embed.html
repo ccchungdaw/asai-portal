@@ -1,0 +1,145 @@
+<div id="asai-portal">
+  <style>
+    #asai-portal {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: #0f172a; background: #f8f9fb; padding: 24px 20px; border-radius: 14px;
+    }
+    #asai-portal * { box-sizing: border-box; }
+    .asai-search {
+      width: 100%; max-width: 440px; padding: 10px 14px; border: 1px solid rgba(15,23,42,0.12);
+      border-radius: 10px; font-size: 14px; background: #fff; outline: none; margin-bottom: 12px;
+    }
+    .asai-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+    .asai-pill {
+      padding: 6px 12px; border-radius: 999px; border: none; background: transparent;
+      color: #475569; font-size: 13px; font-weight: 500; cursor: pointer;
+    }
+    .asai-pill.active { background: #0f172a; color: #fff; }
+    .asai-sec { margin-bottom: 32px; }
+    .asai-sec-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid rgba(15,23,42,0.08); font-size: 18px; font-weight: 700; }
+    .asai-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .asai-card {
+      background: #fff; border: 1px solid rgba(15,23,42,0.08); border-radius: 12px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .asai-card h3 { margin: 0 0 8px; font-size: 15.5px; }
+    .asai-card p { margin: 0 0 14px; font-size: 13.5px; color: #475569; line-height: 1.55; }
+    .asai-detail { display: none; margin-bottom: 12px; padding: 10px; background: #f8fafc; border-radius: 8px; font-size: 13px; }
+    .asai-detail.open { display: block; }
+    .asai-detail table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .asai-detail th, .asai-detail td { border: 1px solid #e2e8f0; padding: 5px; text-align: left; }
+    .asai-foot { display: flex; gap: 12px; padding-top: 10px; border-top: 1px solid rgba(15,23,42,0.06); font-size: 13px; font-weight: 600; }
+    .asai-toggle { background: none; border: none; padding: 0; color: #0f172a; font-weight: 600; cursor: pointer; }
+    .asai-link { color: #2563eb; text-decoration: none; margin-left: auto; }
+  </style>
+
+  <input id="asaiSearch" class="asai-search" type="text" placeholder="搜尋工具、教學或課程關鍵字..." />
+  <div id="asaiPills" class="asai-pills"></div>
+  <div id="asaiSections"></div>
+
+  <script>
+    (function() {
+      const GAS_API_URL = '';
+      const SECTIONS = [
+        '1. Google AI Pro for Education 功能與操作指引',
+        '2. 本處 Open Source 工具介紹',
+        '3. GWS 常見應用介紹',
+        '4. Antigravity 使用教學',
+        '5. 其他 AI 工具介紹',
+        '6. GWS 最新功能與更新資訊',
+        '7. 院內 AI 課程與活動資訊',
+        '8. 院內計算資源與 ASAI / AS API 應用範例'
+      ];
+
+      let ITEMS = [
+        { category: SECTIONS[0], title: 'GWS 各項 AI 功能與配額提升對照表', summary: '比較基礎教育版、Plus 與 AI Pro for Education 在 Context、Deep Research、Sheets、Slides 與 Notebook 的額度。', detailHtml: '<table><tr><th>項目</th><th>基礎版</th><th>AI Pro for Education</th></tr><tr><td>Context</td><td>32K</td><td>1M tokens</td></tr><tr><td>Deep Research</td><td>5/月</td><td>20/日</td></tr><tr><td>Sheets AI</td><td>未含</td><td>25,000 次/月</td></tr><tr><td>Slides 生成</td><td>未含</td><td>500 頁/月</td></tr><tr><td>Notebook 來源</td><td>50~300</td><td>400 個/本</td></tr></table>', linkLabel: '官方說明', linkUrl: 'https://edu.google.com/workspace-for-education/add-ons/gemini/' },
+        { category: SECTIONS[0], title: '教育版 vs 個人版 Google AI Pro 專業比較表', summary: '對比帳號管理、新功能上線時程、Antigravity 額度、5TB 空間、家庭共享與資安條款。', detailHtml: '<table><tr><th>項目</th><th>教育版</th><th>個人版</th></tr><tr><td>新功能速度</td><td>合規審查後釋出</td><td>較早搶先體驗</td></tr><tr><td>Antigravity</td><td>依機構規範</td><td>額度高/可加購</td></tr><tr><td>空間</td><td>依院內政策</td><td>附帶 5TB</td></tr></table>' },
+        { category: SECTIONS[0], title: '訂閱後可啟用之 GWS 進階功能與操作指引', summary: '彙整 Gmail 摘要、Docs 風格調整、Sheets =AI()、Meet 記筆記與 Workspace Studio 操作路徑。', linkLabel: '操作教學', linkUrl: 'https://support.google.com/a/users/answer/14200040' },
+        { category: SECTIONS[0], title: '國際學術研究案例：Deep Research、Deep Think／Review 與研究治理', summary: '結合 Deep Research 與本院圖書館全文 PDF（Gemini Notebook）壓縮文獻盤點工時，並納入 CQUniversity 評測警示與引註覆核準則。', linkLabel: 'Google Research', linkUrl: 'https://research.google/' },
+        { category: SECTIONS[0], title: '個人版 Google AI Pro 算力福利（Colab 200U、API $10/月、5TB）', summary: '每月 200 Colab 計算單位跑 A100/V100 GPU、$10 美元 API Credits 批次萃取論文與 5TB 空間實務範例。', linkLabel: 'Google Colab', linkUrl: 'https://colab.research.google.com/' },
+        { category: SECTIONS[0], title: '三大領域研究案例：Deep Research × NotebookLM', summary: '針對數理、生命與人文社會領域，示範結合 Deep Research 與本院全文 PDF 建立可查證研究知識庫。', linkLabel: 'NotebookLM', linkUrl: 'https://notebooklm.google.com/' },
+        { category: SECTIONS[1], title: 'AS-AIGC / ThiannLive（安裝與使用教學）', summary: '即時多語系字幕與 AI 翻譯工具，支援麥克風收音與全螢幕雙語字幕投影。', detailHtml: '<ol><li><code>git clone https://github.com/AS-AIGC/ThiannLive.git</code> 並設定 <code>.env</code></li><li>啟動服務並授權麥克風／系統音訊</li><li>選擇來源與翻譯語言即可投影雙語字幕</li></ol>', linkLabel: 'GitHub', linkUrl: 'https://github.com/AS-AIGC/ThiannLive' },
+        { category: SECTIONS[1], title: 'AS-AIGC / TranscriptHub（安裝與使用教學）', summary: '整合 WhisperX 引擎（Go + Node.js）的開源語音轉錄與逐字稿平台。', detailHtml: '<ol><li>進入 <code>apps/backend</code> 複製 <code>.env.example</code> 與 <code>config.json.example</code></li><li>執行 <code>npm install</code> 與 <code>pip install -r requirements.txt</code></li><li>執行 <code>node scripts/db-migrate.js</code> 與 <code>./run.sh start</code></li></ol>', linkLabel: 'GitHub', linkUrl: 'https://github.com/AS-AIGC/TranscriptHub' },
+        { category: SECTIONS[2], title: '院內 Google Apps Script 實務應用', summary: '收錄兩項院內 GAS 自動化服務範例與常用行政腳本。', linkLabel: 'GAS 應用 1', linkUrl: 'https://script.google.com/a/macros/as.edu.tw/s/AKfycbw_CeZjH_7Q45egTFuetVpyvfzyJV-zyCYQMclEgTD4v21HngP5cNMqD_JeIg16J1XV/exec' },
+        { category: SECTIONS[3], title: 'Antigravity 核心功能與自動 Coding 流程介紹', summary: '介紹 Agent Manager、自然語言自動寫程式、終端機除錯與內建瀏覽器驗證機制。', detailHtml: '<ul><li>自然語言需求 → 自動規劃 (Implementation Plan)</li><li>跨檔案自動修改、終端機自動測試與瀏覽器視覺驗證</li></ul>', linkLabel: 'Developers', linkUrl: 'https://me.developers.google.com/' },
+        { category: SECTIONS[3], title: 'Antigravity Skills 擴充技能專區', summary: '集中存放 SKILL.md 技能包（支援專案 .agent/skills/ 與全域路徑），擴充特定領域自動化 SOP。', detailHtml: '<ul><li>專案路徑：<code>.agent/skills/&lt;name&gt;/SKILL.md</code></li><li>常用收錄：gsheets、generative_ui、antigravity-guide</li></ul>', linkLabel: 'antigravity.google', linkUrl: 'https://antigravity.google/' },
+        { category: SECTIONS[3], title: 'YouTube 入門教學與官方 Changelog', summary: '彙整 Codebasics 等新手實作影片與 antigravity.google/docs/changelog 更新追蹤。', linkLabel: 'YouTube 教學', linkUrl: 'https://www.youtube.com/results?search_query=Google+Antigravity+tutorial+for+beginners' },
+        { category: SECTIONS[3], title: 'Google Developers Discover & Codelabs', summary: '收錄 Building with Google Antigravity 實作路徑（支援定時爬取）。', linkLabel: 'Developers Discover', linkUrl: 'https://me.developers.google.com/discover' },
+        { category: SECTIONS[4], title: 'Google AI Studio 與 Gemini API Key 申請及上手', summary: '申請免費/付費 API Key，使用 google-genai SDK 與 Get Code 快速匯出程式碼。', linkLabel: 'AI Studio', linkUrl: 'https://aistudio.google.com/' },
+        { category: SECTIONS[4], title: 'AI Studio Build（Vibe Coding）與 Stream 即時互動', summary: '單一提示詞生成全端／Android 原型，並支援螢幕共享即時除錯。', linkLabel: 'AI Studio', linkUrl: 'https://aistudio.google.com/' },
+        { category: SECTIONS[4], title: 'Google Developers Discover：最新 AI 開發資源', summary: '彙整 Google Developers 生態系最新 AI 工具與技術文章（支援定時爬取）。', linkLabel: 'Developers Discover', linkUrl: 'https://me.developers.google.com/discover' },
+        { category: SECTIONS[4], title: 'Google Colab 實戰案例：呼叫 Gemini / 地端模型與 A100 應用', summary: '以 Colab Secrets 安全讀取金鑰，批次萃取 Drive 論文、呼叫 AS API 或掛載 A100 跑開源模型。', linkLabel: 'Google Colab', linkUrl: 'https://colab.research.google.com/' },
+        { category: SECTIONS[5], title: '【2026/11】Gemini in Google Apps Script 全面推出', summary: 'Apps Script 編輯器內建 Gemini 側邊欄，支援以自然語言撰寫與除錯自動化腳本。', linkLabel: 'Workspace Updates', linkUrl: 'https://workspaceupdates.googleblog.com/' },
+        { category: SECTIONS[5], title: '【2026/11】Gmail 擴大開放 Gemini 摘要與「幫我寫」', summary: '18 歲以上 Workspace 用戶享有長信件串 AI 摘要與草稿輔助。', linkLabel: 'Workspace Updates', linkUrl: 'https://workspaceupdates.googleblog.com/' },
+        { category: SECTIONS[5], title: '【2026 秋】Workspace 導入 Skills 與 Gemini Notebook', summary: '推出可堆疊自訂指令 Skills，並將 NotebookLM 更名為 Gemini Notebook（擬邀中華電信補充）。', linkLabel: 'Google Developers', linkUrl: 'https://me.developers.google.com/' },
+        { category: SECTIONS[6], title: '【數位學習】古老師研究室 - ChatGPT 系列', summary: '115 年數位學習專區微學習課程（1 小時/集），累計逾 1,500 位同仁選讀。', linkLabel: '教材資料夾 1', linkUrl: 'https://drive.google.com/drive/u/1/folders/1s1UHuvS6GI2seywinlFgJ4ybccnx0bhW' },
+        { category: SECTIONS[6], title: '【院內講座】好用必收 AI 工具：Prompt 密技大公開', summary: '2025/10/31 院內專題講座，分享文件整理與行政提效提示詞技巧。', linkLabel: '教材資料夾 2', linkUrl: 'https://drive.google.com/drive/u/1/folders/1CI_AgbrMOm3YtL67zfq2RuDGZd1D-eoi' },
+        { category: SECTIONS[6], title: '【辦公應用】ChatGPT 輔助 Excel 與 Notion AI 實務', summary: 'AI 輔助辦公室應用系列微學習課程，解決試算表函數與筆記整理痛點。', linkLabel: '課程總表', linkUrl: 'https://docs.google.com/spreadsheets/d/1hutHcI8vwuDpDSTNvg6cd1IKhPKrcyu6fjyg0wf86wE/edit?gid=343873248#gid=343873248' },
+        { category: SECTIONS[7], title: 'ASAI Suite 主題套餐（院內落地 AI 服務）', summary: '中研院 SSO 登入即用 AI 助理、AS 萬事通與 AI 逐字稿，資料落地院內不外流。', linkLabel: 'ASAI Suite', linkUrl: 'https://asai.sinica.edu.tw/' },
+        { category: SECTIONS[7], title: 'AS API Console 與地端 gemma-4-31B-it 實戰範例（OCR & 智慧搜尋）', summary: '申請 ASCS 地端模型 API Key，並以 POS_GEMINI 示範多模態 OCR 辨識與自然語言智慧搜尋。', detailHtml: '<ul><li>OpenAI 相容端點：<code>/v1/chat/completions</code>（model: <code>gemma-4-31B-it</code>）</li><li>OCR：Base64 圖片 + temperature 0.0 擷取 JSON</li><li>智慧搜尋：TSV 壓縮資料 + 口語查詢回傳匹配 ID</li></ul>', linkLabel: 'AS API Console', linkUrl: 'https://api.ascs.sinica.edu.tw/main/' },
+        { category: SECTIONS[7], title: '處內 AI 應用小成果精選（6 項實務分享）', summary: '彙整視覺化報表、資安痛點排查、日誌分析、行政 AI 助手與規格驅動開發等處內案例。', linkLabel: '成果簡報資料夾', linkUrl: 'https://drive.google.com/drive/folders/1CI_AgbrMOm3YtL67zfq2RuDGZd1D-eoi' }
+      ];
+
+      let active = 'ALL';
+      const pillsEl = document.getElementById('asaiPills');
+      const secEl = document.getElementById('asaiSections');
+      const searchEl = document.getElementById('asaiSearch');
+
+      function render() {
+        const pills = [`<button class="asai-pill ${active === 'ALL' ? 'active' : ''}" data-sec="ALL">全部 8 大區</button>`];
+        SECTIONS.forEach(s => pills.push(`<button class="asai-pill ${active === s ? 'active' : ''}" data-sec="${s}">${s}</button>`));
+        pillsEl.innerHTML = pills.join('');
+
+        const q = searchEl.value.trim().toLowerCase();
+        const targets = active === 'ALL' ? SECTIONS : [active];
+        let cardIdx = 0;
+
+        secEl.innerHTML = targets.map(sec => {
+          const list = ITEMS.filter(i => i.category === sec && (!q || (i.title + i.summary).toLowerCase().includes(q)));
+          if (q && !list.length) return '';
+          return `
+            <div class="asai-sec">
+              <h2 class="asai-sec-title">${sec}</h2>
+              <div class="asai-grid">
+                ${list.map(item => {
+                  const id = cardIdx++;
+                  const url = item.primaryLinkUrl || item.linkUrl;
+                  const lbl = item.primaryLinkLabel || item.linkLabel || '開啟連結';
+                  return `
+                    <div class="asai-card">
+                      <div>
+                        <h3>${item.title}</h3>
+                        <p>${item.summary}</p>
+                        ${(item.contentHtml || item.detailHtml) ? `<div class="asai-detail" id="d-${id}">${item.contentHtml || item.detailHtml}</div>` : ''}
+                      </div>
+                      <div class="asai-foot">
+                        ${(item.contentHtml || item.detailHtml) ? `<button class="asai-toggle" data-t="${id}">閱讀內容 →</button>` : ''}
+                        ${url ? `<a class="asai-link" href="${url}" target="_blank" rel="noopener">${lbl} ↗</a>` : ''}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      pillsEl.addEventListener('click', e => { if (e.target.dataset.sec) { active = e.target.dataset.sec; render(); } });
+      secEl.addEventListener('click', e => {
+        if (e.target.dataset.t !== undefined) {
+          const el = document.getElementById('d-' + e.target.dataset.t);
+          if (el) el.classList.toggle('open');
+        }
+      });
+      searchEl.addEventListener('input', render);
+
+      if (GAS_API_URL) {
+        fetch(GAS_API_URL + '?action=list').then(r => r.json()).then(d => {
+          if (d && d.items) { ITEMS = d.items.filter(x => x.status === '發布'); render(); }
+        }).catch(() => {});
+      }
+      render();
+    })();
+  </script>
+</div>

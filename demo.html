@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASAI 專區｜中央研究院 AI 資源入口</title>
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --ink-muted: #94a3b8;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 32px -8px rgba(15, 23, 42, 0.1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hero {
+      background: radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.09), transparent 45%),
+                  radial-gradient(circle at 15% 85%, rgba(13, 148, 136, 0.07), transparent 45%), #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 40px 24px 30px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-block; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.08em;
+      color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(1.65rem, 3vw, 2.25rem); font-weight: 700; letter-spacing: -0.02em; }
+    .hero-sub { margin: 0 0 20px; font-size: 0.98rem; color: var(--ink-soft); max-width: 640px; }
+    .search-wrap { position: relative; max-width: 480px; }
+    .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--ink-muted); pointer-events: none; }
+    .search-input {
+      width: 100%; padding: 11px 16px 11px 42px; border: 1px solid var(--border);
+      border-radius: 12px; font-size: 0.94rem; background: #f8fafc; outline: none; transition: all 0.2s;
+    }
+    .search-input:focus { background: #fff; border-color: rgba(37, 99, 235, 0.45); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08); }
+
+    .nav-bar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(248, 249, 251, 0.9); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 10px 24px;
+    }
+    .pills { max-width: 1120px; margin: 0 auto; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      white-space: nowrap; padding: 6px 14px; border-radius: 999px; border: none;
+      background: transparent; color: var(--ink-soft); font-size: 0.86rem; font-weight: 500; cursor: pointer;
+    }
+    .pill:hover { color: var(--ink); background: rgba(15, 23, 42, 0.05); }
+    .pill.active { background: var(--ink); color: #fff; }
+
+    .main { max-width: 1120px; margin: 28px auto 64px; padding: 0 24px; }
+    .sec-block { margin-bottom: 46px; scroll-margin-top: 70px; }
+    .sec-header { border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 20px; }
+    .sec-title { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--ink); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+      justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; cursor: pointer;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: rgba(37, 99, 235, 0.25); }
+    .card-cover {
+      width: 100%; height: 148px; overflow: hidden; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; background: #f8fafc;
+    }
+    .card-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .card-cover svg { width: 100%; height: 100%; display: block; }
+    .card-body { padding: 20px 22px 16px; flex: 1; }
+    .edition-pill {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 9px;
+      border-radius: 999px; margin-bottom: 8px; letter-spacing: 0.02em;
+    }
+    .ed-edu { background: #dcfce7; color: #166534; }
+    .ed-pro { background: #f3e8ff; color: #6b21a8; }
+    .ed-cmp { background: #e2e8f0; color: #334155; }
+    .card h3 { margin: 0 0 8px; font-size: 1.06rem; font-weight: 650; line-height: 1.45; }
+    .card p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+    .card-actions {
+      display: flex; align-items: center; gap: 14px; padding: 12px 22px 16px;
+      border-top: 1px solid var(--border); font-size: 0.85rem; font-weight: 600;
+    }
+    .link-read { color: var(--ink); }
+    .link-ext { color: var(--accent); text-decoration: none; margin-left: auto; }
+    .link-ext:hover { text-decoration: underline; }
+
+    .footer {
+      max-width: 1120px; margin: 0 auto 40px; padding: 18px 24px 0;
+      border-top: 1px solid var(--border); display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; color: var(--ink-muted);
+    }
+    .text-btn { background: none; border: none; padding: 0; color: var(--ink-muted); font-size: 0.82rem; cursor: pointer; text-decoration: underline; }
+    .text-btn:hover { color: var(--ink); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 18px; max-width: 780px; width: 100%; max-height: 86vh;
+      overflow-y: auto; padding: 28px 32px; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2); position: relative;
+    }
+    .modal-close {
+      position: sticky; top: 0; float: right; background: #f1f5f9; border: none;
+      width: 32px; height: 32px; border-radius: 50%; font-size: 1.2rem; color: var(--ink-soft); cursor: pointer;
+    }
+    .modal-body { font-size: 0.95rem; color: #334155; }
+    .modal-body table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.88rem; }
+    .modal-body th, .modal-body td { border: 1px solid #e2e8f0; padding: 9px 12px; text-align: left; }
+    .modal-body th { background: #f8fafc; }
+    .modal-body code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.86em; }
+    .modal-body pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 10px; overflow: auto; font-size: 0.84rem; line-height: 1.5; }
+    .modal-body pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+    .btn-pill {
+      display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px;
+      font-size: 0.86rem; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--accent);
+    }
+    .btn-pill-fill { background: var(--accent); color: #fff; }
+    .btn-pill-ghost { background: #fff; color: var(--accent); }
+
+    .admin-tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+    .admin-tab { padding: 6px 14px; border-radius: 8px; border: none; background: #f1f5f9; cursor: pointer; font-weight: 600; font-size: 0.86rem; }
+    .admin-tab.active { background: var(--ink); color: #fff; }
+    .admin-list { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .admin-list th, .admin-list td { border-bottom: 1px solid #e2e8f0; padding: 8px 6px; text-align: left; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 0.9rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } .modal { padding: 22px 18px; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">ACADEMIA SINICA · AI 資源中心</div>
+      <h1>ASAI 專區｜AI 工具與服務指南</h1>
+      <p class="hero-sub">整合工具介紹、操作教學、服務資訊與課程活動，協助院內同仁快速掌握與運用各項 AI 資源。</p>
+      <div class="search-wrap">
+        <svg class="search-icon" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="搜尋工具、教學、Skills 或課程關鍵字..." oninput="renderSections()" />
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar"><div class="pills" id="navPills"></div></nav>
+  <main class="main" id="sectionsContainer"></main>
+
+  <footer class="footer">
+    <span>中央研究院 ASAI 資源專區</span>
+    <div style="display:flex;gap:14px;">
+      <button class="text-btn" onclick="openAdminModal()">後台管理（新增／維護資訊）</button>
+      <button class="text-btn" onclick="resetDemoData()">重設預設資料</button>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal('detailModal')">
+    <div class="modal"><button class="modal-close" onclick="closeModal('detailModal')">&times;</button><div id="detailContent"></div></div>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal" onclick="if(event.target===this) closeModal('adminModal')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('adminModal')">&times;</button>
+      <h2 style="margin-top:0;">ASAI 專區後台管理（Demo）</h2>
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('add', this)">＋ 新增一則資訊</button>
+        <button class="admin-tab" onclick="switchAdminTab('manage', this)">管理已上架項目</button>
+      </div>
+
+      <form id="addForm" onsubmit="submitNewItem(event)">
+        <div class="form-group"><label>所屬分區 *</label><select id="fCategory" required></select></div>
+        <div class="form-group"><label>標題 *</label><input type="text" id="fTitle" required /></div>
+        <div class="form-group"><label>摘要 *</label><textarea id="fSummary" rows="2" required></textarea></div>
+        <div class="form-group"><label>封面圖片網址（選填，留空則自動配對插圖）</label><input type="url" id="fImageUrl" placeholder="https://..." /></div>
+        <div class="form-group"><label>詳細內容（支援 HTML）</label><textarea id="fContent" rows="4"></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label>主要連結名稱</label><input type="text" id="fLink1Label" /></div>
+          <div class="form-group"><label>主要連結網址</label><input type="url" id="fLink1Url" placeholder="https://..." /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>次要連結名稱</label><input type="text" id="fLink2Label" /></div>
+          <div class="form-group"><label>次要連結網址</label><input type="url" id="fLink2Url" placeholder="https://..." /></div>
+        </div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn-pill btn-pill-ghost" onclick="closeModal('adminModal')">取消</button>
+          <button type="submit" class="btn-pill btn-pill-fill">發布上線</button>
+        </div>
+      </form>
+
+      <div id="managePane" style="display:none;">
+        <table class="admin-list">
+          <thead><tr><th>分區</th><th>標題</th><th>狀態</th><th>操作</th></tr></thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'asai_portal_8sec_v24';
+    const SECTIONS = [
+      '1. Google AI Pro for Education 功能與操作指引',
+      '2. 本處 Open Source 工具介紹',
+      '3. GWS 常見應用介紹',
+      '4. Antigravity 使用教學',
+      '5. 其他 AI 工具介紹',
+      '6. GWS 最新功能與更新資訊',
+      '7. 院內 AI 課程與活動資訊',
+      '8. 院內計算資源與 ASAI / AS API 應用範例'
+    ];
+
+    function getCoverSvg(category, id) {
+      if (id === 'SEC4-02') {
+        return `<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g4b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3e8ff"/><stop offset="100%" stop-color="#e0e7ff"/></linearGradient></defs><rect width="400" height="160" fill="url(#g4b)"/><rect x="70" y="34" width="76" height="92" rx="10" fill="#fff" stroke="#8b5cf6" stroke-width="2"/><rect x="162" y="24" width="76" height="112" rx="10" fill="#fff" stroke="#6366f1" stroke-width="2"/><rect x="254" y="34" width="76" height="92" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/><text x="200" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#4338ca">SKILL.md</text><text x="200" y="96" text-anchor="middle" font-size="10" fill="#64748b">模組化擴充技能</text><circle cx="108" cy="70" r="14" fill="#ede9fe"/><circle cx="292" cy="70" r="14" fill="#dbeafe"/></svg>`;
+      }
+      const map = {
+        [SECTIONS[0]]: `<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#dbeafe"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient></defs><rect width="400" height="160" fill="url(#g1)"/><circle cx="135" cy="80" r="38" fill="#fff" opacity="0.9"/><path d="M135 54 L142 73 L161 80 L142 87 L135 106 L128 87 L109 80 L128 73 Z" fill="#2563eb"/><rect x="195" y="48" width="130" height="16" rx="8" fill="#fff"/><rect x="195" y="74" width="95" height="14" rx="7" fill="#bfdbfe"/><rect x="195" y="98" width="110" height="14" rx="7" fill="#93c5fd"/></svg>`,
+        [SECTIONS[1]]: `<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ccfbf1"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient></defs><rect width="400" height="160" fill="url(#g2)"/><rect x="85" y="42" width="230" height="76" rx="14" fill="#fff" opacity="0.92"/><rect x="115" y="68" width="8" height="24" rx="4" fill="#0d9488"/><rect x="133" y="56" width="8" height="48" rx="4" fill="#0d9488"/><rect x="151" y="64" width="8" height="32" rx="4" fill="#14b8a6"/><rect x="169" y="52" width="8" height="56" rx="4" fill="#0d9488"/><rect x="195" y="66" width="95" height="10" rx="5" fill="#cbd5e1"/><rect x="195" y="84" width="70" height="10" rx="5" fill="#94a3b8"/></svg>`,
+        [SECTIONS[2]]: `<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#dcfce7"/><stop offset="100%" stop-color="#fef9c3"/></linearGradient></defs><rect width="400" height="160" fill="url(#g3)"/><rect x="75" y="45" width="72" height="70" rx="12" fill="#fff"/><rect x="164" y="45" width="72" height="70" rx="12" fill="#fff"/><rect x="253" y="45" width="72" height="70" rx="12" fill="#fff"/><path d="M147 80 H164 M236 80 H253" stroke="#16a34a" stroke-width="3"/><circle cx="111" cy="80" r="14" fill="#bbf7d0"/><circle cx="200" cy="80" r="14" fill="#fef08a"/><circle cx="289" cy="80" r="14" fill="#bfdbfe"/></svg>`,
+        [SECTIONS[3]]: `<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e0e7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient></defs><rect width="400" height="160" fill="url(#g4)"/><rect x="76" y="30" width="248" height="100" rx="12" fill="#0f172a"/><circle cx="96" cy="46" r="4" fill="#ef4444"/><circle cx="110" cy="46" r="4" fill="#eab308"/><circle cx="124" cy="46" r="4" fill="#22c55e"/><rect x="96" y="64" width="110" height="8" rx="4" fill="#60a5fa"/><rect x="96" y="80" width="160" height="8" rx="4" fill="#34d399"/><rect x="96" y="96" width="85" height="8" rx="4" fill="#a78bfa"/></svg>`,
+        [SECTIONS[4]]: `<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fae8ff"/><stop offset="100%" stop-color="#e0e7ff"/></linearGradient></defs><rect width="400" height="160" fill="url(#g5)"/><circle cx="140" cy="80" r="24" fill="#fff"/><circle cx="260" cy="52" r="18" fill="#fff"/><circle cx="260" cy="108" r="18" fill="#fff"/><path d="M164 74 L242 54 M164 86 L242 106" stroke="#9333ea" stroke-width="2.5"/><text x="140" y="85" text-anchor="middle" font-size="12" font-weight="700" fill="#7e22ce">API</text></svg>`,
+        [SECTIONS[5]]: `<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffedd5"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient></defs><rect width="400" height="160" fill="url(#g6)"/><rect x="95" y="40" width="210" height="80" rx="14" fill="#fff"/><circle cx="135" cy="80" r="18" fill="#fed7aa"/><path d="M135 70 V82 L143 87" stroke="#ea580c" stroke-width="2.5" fill="none"/><rect x="170" y="64" width="110" height="12" rx="6" fill="#fdba74"/><rect x="170" y="84" width="80" height="10" rx="5" fill="#fed7aa"/></svg>`,
+        [SECTIONS[6]]: `<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient></defs><rect width="400" height="160" fill="url(#g7)"/><rect x="105" y="34" width="190" height="92" rx="12" fill="#fff"/><rect x="105" y="34" width="190" height="24" rx="12" fill="#0284c7"/><rect x="125" y="72" width="42" height="36" rx="6" fill="#e0f2fe"/><rect x="179" y="72" width="96" height="12" rx="6" fill="#bae6fd"/><rect x="179" y="92" width="70" height="10" rx="5" fill="#cbd5e1"/></svg>`,
+        [SECTIONS[7]]: `<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g8" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient></defs><rect width="400" height="160" fill="url(#g8)"/><rect x="80" y="34" width="240" height="28" rx="7" fill="#0f172a"/><rect x="80" y="68" width="240" height="28" rx="7" fill="#1e293b"/><rect x="80" y="102" width="240" height="28" rx="7" fill="#334155"/><circle cx="100" cy="48" r="4" fill="#38bdf8"/><circle cx="100" cy="82" r="4" fill="#34d399"/><circle cx="100" cy="116" r="4" fill="#a78bfa"/><rect x="116" y="44" width="90" height="8" rx="4" fill="#475569"/><rect x="116" y="78" width="130" height="8" rx="4" fill="#64748b"/><rect x="116" y="112" width="110" height="8" rx="4" fill="#94a3b8"/></svg>`
+      };
+      return map[category] || map[SECTIONS[0]];
+    }
+
+    const SEED_ITEMS = [
+      {
+        id: 'SEC1-01', category: SECTIONS[0], status: '發布',
+        title: '【教育版｜本院】GWS 各項 AI 功能與配額提升對照表',
+        summary: '本院教育版（Google AI Pro for Education）授權解鎖之完整配額：1M Context、Deep Research 20 份/日、Sheets AI 25,000 次/月與資料不訓練保護。',
+        contentHtml: `<h4>Google Workspace for Education AI 配額完整比較表</h4>
+          <table>
+            <thead>
+              <tr><th>功能 / 項目</th><th>Education Fundamentals / Standard</th><th>Education Plus（基礎）</th><th>Google AI Pro for Education（本院加購）</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Context Window</strong></td><td>約 32K tokens</td><td>約 32K tokens</td><td><strong>1 Million tokens</strong></td></tr>
+              <tr><td><strong>Deep Research 深度研究</strong></td><td>5 份 / 月</td><td>5 份 / 月</td><td><strong>20 份 / 日</strong></td></tr>
+              <tr><td><strong>Gemini 圖片生成</strong></td><td>20 張 / 日</td><td>20 張 / 日</td><td><strong>100 張 / 日</strong></td></tr>
+              <tr><td><strong>Docs 風格與語氣調整</strong></td><td>未包含</td><td>30 次 / 月</td><td><strong>150 次 / 月</strong></td></tr>
+              <tr><td><strong>Slides / Vids AI 生圖</strong></td><td>5 張 / 月</td><td>30 張 / 月</td><td><strong>300 張 / 月</strong></td></tr>
+              <tr><td><strong>Slides AI 簡報生成</strong></td><td>未包含</td><td>未包含</td><td><strong>500 頁 / 月</strong></td></tr>
+              <tr><td><strong>Sheets AI 函式請求</strong></td><td>未包含</td><td>未包含</td><td><strong>25,000 次 / 月</strong></td></tr>
+              <tr><td><strong>Gemini Notebook 來源上限</strong></td><td>50 個來源 / 本</td><td>300 個來源 / 本</td><td><strong>400 個來源 / 本</strong></td></tr>
+              <tr><td><strong>資料隱私與訓練保護</strong></td><td colspan="3">受教育／企業級資料保護規範，院內資料<strong>不會</strong>用於訓練公開模型</td></tr>
+            </tbody>
+          </table>`,
+        primaryLinkLabel: '官方方案說明', primaryLinkUrl: 'https://edu.google.com/workspace-for-education/add-ons/gemini/'
+      },
+      {
+        id: 'SEC1-02', category: SECTIONS[0], status: '發布',
+        title: '【方案比較】教育版（本院）vs 個人版 Google AI Pro 完整比較',
+        summary: '清楚區分本院「教育版」與個人自費「個人版」在資安合規、新功能速度、Antigravity、Colab 200U、API $10/月與 5TB 空間的差異。',
+        contentHtml: `<h4>教育版（本院）vs 個人版（自費）核心差異</h4>
+          <table>
+            <thead>
+              <tr><th>比較維度</th><th>Google AI Pro for Education（本院教育版）</th><th>Google AI Pro（個人訂閱版）</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>適用帳號與管理</strong></td><td>院內網域帳號（<code>@as.edu.tw</code>），由資服處集中派發授權</td><td>個人 <code>@gmail.com</code> 帳號，自行透過 Google One 月租訂閱</td></tr>
+              <tr><td><strong>資料隱私與合規</strong></td><td><strong>嚴格教育／企業保護</strong>：資料不訓練公開模型、支援 DLP</td><td>依個人消費性帳號隱私設定而定</td></tr>
+              <tr><td><strong>新功能上線時程</strong></td><td>需經教育／企業合規審查，通常較個人版晚釋出</td><td><strong>搶先體驗</strong>：實驗性模型與新功能通常較早上線</td></tr>
+              <tr><td><strong>Antigravity 額度</strong></td><td>受機構資安政策與授權架構約束</td><td><strong>額度給得較多</strong>：高優先流量，用盡可加購 AI Credits</td></tr>
+              <tr><td><strong>Colab 算力與 API</strong></td><td>無個人版附贈額度（院內算力請見第 8 區 ASCS / AS API）</td><td>附帶 <strong>Colab 200U/月</strong> + <strong>API $10/月 Credits</strong></td></tr>
+              <tr><td><strong>雲端儲存空間</strong></td><td>依院內 Workspace 空間政策，不含個人 5TB</td><td><strong>直接附帶 5 TB</strong> Google One 空間（支援家庭共享）</td></tr>
+            </tbody>
+          </table>`,
+        primaryLinkLabel: 'Google One 個人方案', primaryLinkUrl: 'https://one.google.com/about/plans',
+        secondaryLinkLabel: 'AI for Education 方案', secondaryLinkUrl: 'https://edu.google.com/workspace-for-education/add-ons/gemini/'
+      },
+      {
+        id: 'SEC1-03', category: SECTIONS[0], status: '發布',
+        title: '【教育版｜本院】Deep Research 深度研究代理：操作與國際研究案例',
+        summary: '教育版每日可使用 20 份 Deep Research：5–15 分鐘自動爬梳百篇公開來源並產出附引註報告，含生命／人文／數理案例與 API 連結。',
+        contentHtml: `<h4>一、Deep Research 運作流程圖</h4>
+          <svg viewBox="0 0 680 110" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
+            <rect x="14" y="26" width="128" height="56" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+            <text x="78" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">1. 設定研究目標</text>
+            <text x="78" y="68" text-anchor="middle" font-size="10" fill="#475569">限定年份與比較維度</text>
+            <path d="M146 54 H170" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="174" y="26" width="144" height="56" rx="10" fill="#ecfeff" stroke="#06b6d4"/>
+            <text x="246" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#155e75">2. 審核 Research Plan</text>
+            <text x="246" y="68" text-anchor="middle" font-size="10" fill="#475569">微調搜尋策略再啟動</text>
+            <path d="M322 54 H346" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="350" y="26" width="150" height="56" rx="10" fill="#f0fdf4" stroke="#22c55e"/>
+            <text x="425" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">3. 背景爬梳 100+ 來源</text>
+            <text x="425" y="68" text-anchor="middle" font-size="10" fill="#475569">5–15 分鐘自動綜述</text>
+            <path d="M504 54 H528" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="532" y="26" width="134" height="56" rx="10" fill="#fefce8" stroke="#eab308"/>
+            <text x="599" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">4. 匯出 &amp; 引註覆核</text>
+            <text x="599" y="68" text-anchor="middle" font-size="10" fill="#475569">CrossRef / OpenAlex</text>
+          </svg>
+          <h4>二、功能定位與操作流程（教育版每日 20 份）</h4>
+          <ol>
+            <li>於 Gemini 開啟 <strong>Deep Research</strong>，輸入研究主題、限定年份與比較維度。</li>
+            <li>先檢視並微調系統產出的 <strong>Research Plan（研究計畫）</strong> 再開始執行。</li>
+            <li>5–15 分鐘後產出結構化報告與引用來源，可一鍵匯出至 Google Docs 或匯入 NotebookLM。</li>
+          </ol>
+          <h4>二、國際實務案例與研究治理提醒</h4>
+          <ul>
+            <li><strong>時間壓縮案例：</strong>國際大學研究實測顯示，結合 Deep Research 探索與人工精讀，可將傳統 60–80 小時的初期文獻盤點壓縮至約 6 小時。</li>
+            <li><strong>Paywall 與引註查核（CQUniversity 評測）：</strong>Deep Research 無法穿透 IEEE / ScienceDirect 付費牆，且仍有約 10%–15% 引註誤差風險；正式投稿前務必經 <strong>CrossRef / OpenAlex</strong> 覆核。</li>
+            <li><strong>開發者自動化（Interactions API）：</strong>可透過 <code>deep-research-preview-04-2026</code> 以程式背景執行研究任務（詳見上方連結）。</li>
+          </ul>`,
+        primaryLinkLabel: '開啟 Gemini Deep Research', primaryLinkUrl: 'https://gemini.google.com/',
+        secondaryLinkLabel: 'Deep Research API 文件', secondaryLinkUrl: 'https://ai.google.dev/gemini-api/docs/deep-research'
+      },
+      {
+        id: 'SEC1-04', category: SECTIONS[0], status: '發布',
+        title: '【教育版｜本院】Gemini Notebook（原 NotebookLM）：400 來源封閉研究知識庫',
+        summary: '單一筆記本支援 400 個來源，克服開放爬蟲付費牆限制：匯入本院圖書館全文 PDF 進行跨論文比對、Audio Overview 與 Mind Map。',
+        contentHtml: `<h4>一、封閉式研究知識庫架構圖</h4>
+          <svg viewBox="0 0 680 110" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
+            <rect x="18" y="24" width="180" height="60" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+            <text x="108" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">本院圖書館全文 PDF</text>
+            <text x="108" y="66" text-anchor="middle" font-size="10" fill="#475569">逐字稿 / 簡報（上限 400 來源）</text>
+            <path d="M204 54 H238" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="242" y="24" width="190" height="60" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="337" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Gemini Notebook 來源約束</text>
+            <text x="337" y="66" text-anchor="middle" font-size="10" fill="#475569">僅依指定文獻回答・附原頁引註</text>
+            <path d="M438 54 H472" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="476" y="24" width="186" height="60" rx="10" fill="#faf5ff" stroke="#9333ea"/>
+            <text x="569" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#6b21a8">多模態研究產出</text>
+            <text x="569" y="66" text-anchor="middle" font-size="10" fill="#475569">Audio Overview / Mind Map</text>
+          </svg>
+          <h4>二、教育版特殊能力（每本 400 個來源）</h4>
+          <ul>
+            <li><strong>嚴格來源約束（Source-Grounding）：</strong>僅根據您上傳的論文 PDF、簡報或逐字稿回答，大幅降低 AI 幻覺，並附帶可點擊跳轉原文頁碼的引註。</li>
+            <li><strong>Studio 多模態輸出：</strong>支援生成雙人對談語音摘要（Audio Overview）、心智圖（Mind Map）與研究簡報大綱。</li>
+          </ul>
+          <h4>二、三大領域實際應用案例</h4>
+          <table>
+            <thead><tr><th>領域</th><th>實際操作案例</th></tr></thead>
+            <tbody>
+              <tr><td><strong>生命科學／生醫</strong></td><td>將本院圖書館下載的 50–100 篇 PubMed/Nature 全文 PDF 匯入筆記本，直接提問比對各篇對照組、劑量與統計檢定差異。</td></tr>
+              <tr><td><strong>人文／社會科學</strong></td><td>匯入田野訪談逐字稿與跨語系專書 PDF，進行概念對齊與不同學者觀點交叉檢索。</td></tr>
+              <tr><td><strong>數理／資訊科學</strong></td><td>匯入歷年實驗室論文與技術報告，自動產出 Mind Map 作為新生 Onboarding 教材。</td></tr>
+            </tbody>
+          </table>`,
+        primaryLinkLabel: '開啟 NotebookLM', primaryLinkUrl: 'https://notebooklm.google.com/',
+        secondaryLinkLabel: 'Google Workspace 官方介紹', secondaryLinkUrl: 'https://blog.google/technology/ai/notebooklm-google-workspace/'
+      },
+      {
+        id: 'SEC1-05', category: SECTIONS[0], status: '發布',
+        title: '【教育版｜本院】Gemini 網頁版（gemini.google.com）：核心模型與功能介紹',
+        summary: '介紹 Gemini 網頁版主介面、1M Context 長文本處理、Canvas 協作編輯、Gems 自訂助理，以及院內教育版資料保護機制。',
+        contentHtml: `<h4>一、Gemini 核心能力一覽（教育版預設啟用）</h4>
+          <table>
+            <thead><tr><th>功能模組</th><th>能力說明</th><th>院內研究與公務應用</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1M Context 對話</strong></td><td>支援一次上傳數百頁 PDF、程式碼庫或長篇計畫書</td><td>跨章節問答、條文比對、長篇報告重點萃取</td></tr>
+              <tr><td><strong>Canvas 協作畫布</strong></td><td>與 Gemini 在右側獨立編輯區即時共同修改文章或程式碼</td><td>逐段潤飾英文期刊論文、即時預覽互動網頁原型</td></tr>
+              <tr><td><strong>Gems / Skills</strong></td><td>自訂專屬系統指令與角色（如「中研院公文秘書」、「英文潤稿專家」）</td><td>團隊共享標準化審稿、翻譯或行政公文格式</td></tr>
+              <tr><td><strong>圖片生成與多模態</strong></td><td>每日最高 100 張圖片生成，並可上傳圖表、照片解析</td><td>研討會簡報示意圖、手寫筆記數位化整理</td></tr>
+            </tbody>
+          </table>
+          <p><em>資安保護：以 <code>@as.edu.tw</code> 帳號登入使用時，對話與上傳檔案皆受教育版條款保護，不會用於訓練公開模型。</em></p>`,
+        primaryLinkLabel: '開啟 Gemini', primaryLinkUrl: 'https://gemini.google.com/',
+        secondaryLinkLabel: 'Gemini 說明中心', secondaryLinkUrl: 'https://support.google.com/gemini/'
+      },
+      {
+        id: 'SEC1-05B', category: SECTIONS[0], status: '發布',
+        title: '【教育版｜本院】Gmail & Google Chat 中的 Gemini：信件摘要與智慧擬稿',
+        summary: '獨立介紹 Gmail「幫我寫 (Help me write)」、長討論串 AI Overview 摘要，以及 Google Chat 跨區搜尋與對話整理。',
+        contentHtml: `<h4>一、Gmail 中的 Gemini</h4>
+          <ul>
+            <li><strong>AI Overview 長信件摘要：</strong>開啟超過多封往返的討論串頂端，一鍵條列決議事項與待辦重點。</li>
+            <li><strong>Help me write（幫我寫）：</strong>輸入簡短中文或英文要點，自動草擬正式公文、跨國學術邀約或期刊審稿回覆，並支援語氣調整（正式／精簡／詳盡）。</li>
+          </ul>
+          <h4>二、Ask Gemini in Google Chat</h4>
+          <ul>
+            <li><strong>對話串快速 Catch-up：</strong>在多人專案群組中一鍵彙整未讀訊息重點與指派任務。</li>
+            <li><strong>跨 Workspace 搜尋：</strong>直接在 Chat 輸入指令查詢相關 Drive 文件或信件上下文。</li>
+          </ul>`,
+        primaryLinkLabel: '開啟 Gmail', primaryLinkUrl: 'https://mail.google.com/',
+        secondaryLinkLabel: 'Workspace AI 指南', secondaryLinkUrl: 'https://support.google.com/a/users/answer/14200040'
+      },
+      {
+        id: 'SEC1-05C', category: SECTIONS[0], status: '發布',
+        title: '【教育版｜本院】Google Docs & Drive 中的 Gemini：跨文件撰稿與知識檢索',
+        summary: '介紹 Docs「幫我寫」、風格語氣統一（150 次/月），以及 Ask Gemini in Drive 跨資料夾問答與文件引用。',
+        contentHtml: `<h4>一、Google Docs 中的 Gemini</h4>
+          <ul>
+            <li><strong>跨文件引用撰稿：</strong>在側邊欄輸入 <code>@檔名</code>，直接參考 Drive 內的計畫書或會議紀錄草擬新文件。</li>
+            <li><strong>風格與語氣調整（150 次/月）：</strong>統一整份多人協作報告的用語風格、修正英文文法或精簡段落。</li>
+          </ul>
+          <h4>二、Ask Gemini in Google Drive</h4>
+          <ul>
+            <li><strong>跨檔案問答：</strong>無須逐一點開檔案，直接在 Drive 側邊欄針對整個資料夾提問（例如：「整理這幾份簡報的共同結論」）。</li>
+            <li><strong>PDF 即時摘要：</strong>開啟 Drive 內的大型 PDF 時，可直接於右側欄產出大綱與重點摘錄。</li>
+          </ul>`,
+        primaryLinkLabel: '開啟 Google Drive', primaryLinkUrl: 'https://drive.google.com/',
+        secondaryLinkLabel: 'Workspace AI 指南', secondaryLinkUrl: 'https://support.google.com/a/users/answer/14200040'
+      },
+      {
+        id: 'SEC1-05D', category: SECTIONS[0], status: '發布',
+        title: '【教育版｜本院】Google Sheets 中的 Gemini：=AI() 函式與 Canvas 儀表板',
+        summary: '教育版解鎖 25,000 次/月 Sheets AI 函式請求，支援儲存格自然語言分類、摘要與 Sheets Canvas 互動儀表板。',
+        contentHtml: `<h4>一、=AI() 智慧函式（25,000 次/月）</h4>
+          <p>直接在試算表儲存格輸入自然語言公式，即可對數千筆資料批次執行處理：</p>
+          <pre><code>=AI("請將這則同仁意見分類為：硬體、軟體、課程或行政建議", A2)</code></pre>
+          <h4>二、Sheets Canvas 與自動分析</h4>
+          <ul>
+            <li><strong>自然語言建表：</strong>在側邊欄描述需求，自動建立樞紐分析表、公式或條件格式。</li>
+            <li><strong>Sheets Canvas：</strong>將原始統計數據轉化為可互動的迷你儀表板與圖表。</li>
+          </ul>`,
+        primaryLinkLabel: '開啟 Google Sheets', primaryLinkUrl: 'https://sheets.google.com/',
+        secondaryLinkLabel: 'Workspace AI 指南', secondaryLinkUrl: 'https://support.google.com/a/users/answer/14200040'
+      },
+      {
+        id: 'SEC1-05E', category: SECTIONS[0], status: '發布',
+        title: '【教育版｜本院】Google Slides & Google Vids：簡報生成與 AI 影片製作',
+        summary: '教育版每月可生成 500 頁 AI 簡報與 300 張專屬配圖，並可透過 Google Vids 將研究報告轉為教學與宣傳短片。',
+        contentHtml: `<h4>一、Google Slides 中的 Gemini（500 頁/月）</h4>
+          <ul>
+            <li><strong>從文件生成簡報：</strong>關聯 Google Docs 計畫書或研究報告，自動拆解投影片大綱與講者備忘稿。</li>
+            <li><strong>客製化配圖（300 張/月）：</strong>依簡報風格直接生成無版權疑慮的示意插圖與去背素材。</li>
+          </ul>
+          <h4>二、Google Vids（AI 影片協作工具）</h4>
+          <ul>
+            <li><strong>一鍵腳本與分鏡：</strong>輸入主題或匯入簡報，自動產生影片分鏡、AI 旁白與轉場動畫，適合製作院內系統操作教學或活動預告片。</li>
+          </ul>`,
+        primaryLinkLabel: '開啟 Google Slides', primaryLinkUrl: 'https://slides.google.com/',
+        secondaryLinkLabel: '認識 Google Vids', secondaryLinkUrl: 'https://workspace.google.com/products/vids/'
+      },
+      {
+        id: 'SEC1-05F', category: SECTIONS[0], status: '發布',
+        title: '【教育版｜本院】Google Meet 會議筆記 & Workspace Studio 自動化',
+        summary: '介紹 Meet「幫我記筆記（Take notes for me）」自動產出逐字稿與待辦，以及 Workspace Studio 無程式碼工作流。',
+        contentHtml: `<h4>一、Google Meet「幫我記筆記」</h4>
+          <ul>
+            <li><strong>自動記錄與摘要：</strong>會議中點擊右上角筆記圖示，會後自動將會議重點、決議事項與待辦清單（Action Items）寄送至與會者 Gmail 並附帶 Google Doc 連結。</li>
+            <li><strong>支援多語與遲到追進度：</strong>晚加入會議時可即時查看「目前討論重點摘要」。</li>
+          </ul>
+          <h4>二、Workspace Studio（無程式碼自動化）</h4>
+          <ul>
+            <li><strong>自然語言建置工作流：</strong>不寫程式也能串接 Gmail、Sheets 與 Chat，例如「每週五彙整指定標籤信件 → 自動摘要 → 發送至團隊 Chat 群組」。</li>
+          </ul>`,
+        primaryLinkLabel: '開啟 Google Meet', primaryLinkUrl: 'https://meet.google.com/',
+        secondaryLinkLabel: 'Workspace AI 指南', secondaryLinkUrl: 'https://support.google.com/a/users/answer/14200040'
+      },
+      {
+        id: 'SEC1-06', category: SECTIONS[0], status: '發布',
+        title: '【教育版｜研究】Gemini Deep Think / Deep Review 科學推導與對抗式審查',
+        summary: '介紹 Google Research 團隊如何運用進階推理模型進行理論推導、密碼學與演算法證明檢查，以及跨領域科學連結案例。',
+        contentHtml: `<h4>一、進階推理模型於科學研究之實際案例</h4>
+          <ul>
+            <li><strong>理論證明與漏洞檢查（Deep Review）：</strong>Google Research 團隊利用對抗式 AI 審查系統，在密碼學與理論電腦科學論文投稿前自動檢查證明步驟中的隱藏假設與邏輯缺口。</li>
+            <li><strong>跨領域連結（Deep Think）：</strong>在複雜數學與演算法研究中，協助研究人員探索不同子領域（如組合優化與結構生物學）之間的技術關聯。</li>
+          </ul>
+          <h4>二、使用建議</h4>
+          <p>適合數理、資訊與理論研究團隊在論文完稿前，搭配 1M Context 將完整論文與附錄送入進行「模擬審稿人（Reviewer）」壓力測試。</p>`,
+        primaryLinkLabel: 'Google Research Blog', primaryLinkUrl: 'https://research.google/blog/',
+        secondaryLinkLabel: 'Gemini 模型技術介紹', secondaryLinkUrl: 'https://deepmind.google/technologies/gemini/'
+      },
+      {
+        id: 'SEC1-07', category: SECTIONS[0], status: '發布',
+        title: '【個人版｜自費】Colab 200U 算力、API $10/月與 5TB 空間福利',
+        summary: '明確區分：本項為「個人版 Google AI Pro」專屬福利（本院教育版不含此項），包含每月 200 Colab 計算單位與 $10 API Credits。',
+        contentHtml: `<h4>一、個人版 Google AI Pro 專屬開發福利（本院教育版不含）</h4>
+          <table>
+            <thead><tr><th>個人版專屬福利</th><th>配額與規則</th><th>研究／開發實務案例</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Google Colab 算力</strong></td><td><strong>每月 200 Compute Units</strong></td><td>掛載 NVIDIA A100 / V100 GPU 跑生醫影像推論、Hugging Face 模型微調（建議搭配 Drive 掛載保存權重）。</td></tr>
+              <tr><td><strong>Gemini / Cloud API</strong></td><td><strong>每月 $10 美元 Credits</strong>（可累積 12 個月）</td><td>綁定 AI Studio 帳單後，執行數百篇論文 PDF 批次結構化擷取或語料標註。</td></tr>
+              <tr><td><strong>5 TB Google One</strong></td><td>5 TB 個人空間（支援家庭群組共享）</td><td>備份大型實驗資料集、模型權重與個人研究檔案。</td></tr>
+            </tbody>
+          </table>
+          <h4>二、Colab 掛載 A100 與 Google Drive 教學</h4>
+          <pre><code>!nvidia-smi  # 確認已分配 NVIDIA A100
+from google.colab import drive
+drive.mount('/content/drive')  # 將模型輸出存至 /content/drive/MyDrive/</code></pre>`,
+        primaryLinkLabel: 'Google One 個人方案', primaryLinkUrl: 'https://one.google.com/about/plans',
+        secondaryLinkLabel: '開啟 Google Colab', secondaryLinkUrl: 'https://colab.research.google.com/'
+      },
+      {
+        id: 'SEC2-01', category: SECTIONS[1], status: '發布',
+        title: 'AS-AIGC / ThiannLive：即時多語系字幕與 AI 翻譯（安裝與使用教學）',
+        summary: '提供跨語言研討會、演講與國際會議之即時語音辨識字幕與 AI 翻譯，含環境建置與現場操作步驟。',
+        contentHtml: `<h4>一、適用情境</h4>
+          <p><strong>ThiannLive</strong> 專為國際研討會、雙語演講與跨國團隊會議設計，可即時將講者語音轉為多語系同步字幕。</p>
+          <h4>二、快速安裝步驟</h4>
+          <pre style="background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;font-size:0.82rem;"><code>git clone https://github.com/AS-AIGC/ThiannLive.git
+cd ThiannLive
+cp .env.example .env   # 依專案 README 填入語音辨識與翻譯模型參數</code></pre>
+          <h4>三、現場使用教學</h4>
+          <ol>
+            <li><strong>啟動服務與連線麥克風：</strong>開啟服務後於瀏覽器授權麥克風或系統音訊輸入。</li>
+            <li><strong>選擇來源與目標語言：</strong>設定講者語言與翻譯顯示語言（支援雙語並排）。</li>
+            <li><strong>投影全螢幕字幕：</strong>切換全螢幕字幕模式投影至現場副螢幕，或提供連結讓與會者同步觀看。</li>
+          </ol>`,
+        primaryLinkLabel: '前往 GitHub', primaryLinkUrl: 'https://github.com/AS-AIGC/ThiannLive'
+      },
+      {
+        id: 'SEC2-02', category: SECTIONS[1], status: '發布',
+        title: 'AS-AIGC / TranscriptHub：AI 語音轉錄與逐字稿平台（安裝與使用教學）',
+        summary: '整合 WhisperX 引擎的開源語音轉錄平台（Go + Node.js），含完整安裝指令、資料庫初始化與操作流程。',
+        contentHtml: `<h4>一、環境安裝與啟動步驟（以 Backend 為例）</h4>
+          <pre style="background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;font-size:0.82rem;"><code>git clone https://github.com/AS-AIGC/TranscriptHub.git
+cd TranscriptHub/apps/backend
+
+cp .env.example .env
+cp scripts/config.json.example scripts/config.json
+
+npm install
+python -m pip install -r requirements.txt
+
+node scripts/db-migrate.js
+./run.sh start   # Windows: powershell -ExecutionPolicy Bypass -File .\\scripts\\run-windows.ps1</code></pre>
+          <h4>二、使用教學</h4>
+          <ol>
+            <li><strong>上傳音訊／影片：</strong>透過網頁介面拖放音檔或影片上傳，支援排程與多核心佇列處理。</li>
+            <li><strong>追蹤進度與檢視逐字稿：</strong>即時查看轉錄進度，完成後可於互動式逐字稿檢視器校對語者與時間軸並匯出檔案。</li>
+          </ol>`,
+        primaryLinkLabel: '前往 GitHub', primaryLinkUrl: 'https://github.com/AS-AIGC/TranscriptHub'
+      },
+      {
+        id: 'SEC3-01', category: SECTIONS[2], status: '發布',
+        title: 'GWS 常見應用與 Google Apps Script 實戰專頁（完整教學）',
+        summary: '直接開啟獨立完整指南頁：收錄兩項院內 GAS 示範服務，以及信件合併、範本轉 PDF、定時提醒與附件歸檔等四大完整腳本。',
+        contentHtml: `<p>點擊下方「開啟 GWS 應用專頁」即可瀏覽完整教學頁面（含 4 大可複製的 Google Apps Script 程式碼與 3 步驟部署說明），或直接開啟下列院內示範服務：</p>`,
+        primaryLinkLabel: '開啟 GWS 應用專頁', primaryLinkUrl: 'gws-apps.html',
+        secondaryLinkLabel: '開啟 GAS 應用 1', secondaryLinkUrl: 'https://script.google.com/a/macros/as.edu.tw/s/AKfycbw_CeZjH_7Q45egTFuetVpyvfzyJV-zyCYQMclEgTD4v21HngP5cNMqD_JeIg16J1XV/exec'
+      },
+      {
+        id: 'SEC3-02', category: SECTIONS[2], status: '發布',
+        title: '院內 Google Apps Script 實務應用（示範服務 1 & 2）',
+        summary: '體驗本處/院內建置之 Google Apps Script 網頁應用範例（需登入 @as.edu.tw 帳號）。',
+        contentHtml: `<p>透過 Google Apps Script 串接 Sheets、Drive 與 Gmail，無須額外主機即可打造內部自動化小工具。</p>`,
+        primaryLinkLabel: 'GAS 應用 1', primaryLinkUrl: 'https://script.google.com/a/macros/as.edu.tw/s/AKfycbw_CeZjH_7Q45egTFuetVpyvfzyJV-zyCYQMclEgTD4v21HngP5cNMqD_JeIg16J1XV/exec',
+        secondaryLinkLabel: 'GAS 應用 2', secondaryLinkUrl: 'https://script.google.com/a/macros/as.edu.tw/s/AKfycbzyKsOjOISrNAB2lT6kc4Gb8ucUVXyYGeyC061u2lPBpQZPU72Q9cGni5-fnA8305o/exec'
+      },
+      {
+        id: 'SEC3-03', category: SECTIONS[2], status: '發布',
+        title: 'GWS 實戰案例：研習證明自動產製 & ASAI 專區 CMS 後台',
+        summary: '以中研院實際場景為例：從 Google 表單報名自動寄發 PDF 研習證明，以及用 Sheets + GAS 打造免主機資訊專區。',
+        contentHtml: `<h4>自動發證工作流架構圖</h4>
+          <svg viewBox="0 0 680 104" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
+            <rect x="16" y="24" width="140" height="54" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="86" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Google 表單報名</text>
+            <text x="86" y="64" text-anchor="middle" font-size="10" fill="#475569">自動寫入 Sheets 名單</text>
+            <path d="M162 51 H188" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="192" y="24" width="144" height="54" rx="10" fill="#fefce8" stroke="#eab308"/>
+            <text x="264" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">Apps Script 觸發</text>
+            <text x="264" y="64" text-anchor="middle" font-size="10" fill="#475569">套入 Google Doc 範本</text>
+            <path d="M342 51 H368" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="372" y="24" width="140" height="54" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+            <text x="442" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">轉存 PDF 至 Drive</text>
+            <text x="442" y="64" text-anchor="middle" font-size="10" fill="#475569">自動歸檔並記錄連結</text>
+            <path d="M518 51 H544" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="548" y="24" width="116" height="54" rx="10" fill="#fef2f2" stroke="#ef4444"/>
+            <text x="606" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">Gmail 寄發</text>
+            <text x="606" y="64" text-anchor="middle" font-size="10" fill="#475569">通知同仁領取證明</text>
+          </svg>
+          <h4>案例一：教育訓練／研討會自動發證流程</h4>
+          <p>Google 表單收集簽到名單 → 試算表觸發 Apps Script 套入 Google Doc 證明書範本 → 自動轉存 PDF 至 Drive 並透過 Gmail 寄給與會同仁，省去人工排版與寄信工時。</p>
+          <h4>案例二：ASAI 專區免主機 CMS 與定時爬蟲（即本網站）</h4>
+          <p>以 Google 試算表作為資料庫，搭配 Apps Script <code>doGet()</code> 嵌入 Google Sites，並設定每週排程自動爬取 Google Developers 與 Workspace Updates 新訊。</p>`,
+        primaryLinkLabel: '查看完整實戰頁', primaryLinkUrl: 'gws-apps.html'
+      },
+      {
+        id: 'SEC4-01', category: SECTIONS[3], status: '發布',
+        title: 'Antigravity 核心功能與自動 Coding 流程介紹',
+        summary: '介紹 Agent Manager、自然語言自動寫程式、終端機除錯、內建瀏覽器驗證與 Diff 審查機制。',
+        contentHtml: `<svg viewBox="0 0 680 120" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
+          <rect x="16" y="32" width="116" height="56" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+          <text x="74" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">1. 自然語言需求</text>
+          <text x="74" y="74" text-anchor="middle" font-size="10" fill="#475569">描述目標與規則</text>
+          <path d="M136 60 H160" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="164" y="32" width="116" height="56" rx="10" fill="#f0fdf4" stroke="#22c55e"/>
+          <text x="222" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">2. 自動規劃與寫碼</text>
+          <text x="222" y="74" text-anchor="middle" font-size="10" fill="#475569">跨檔案自動編輯</text>
+          <path d="M284 60 H308" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="312" y="32" width="116" height="56" rx="10" fill="#fefce8" stroke="#eab308"/>
+          <text x="370" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">3. 終端機測試</text>
+          <text x="370" y="74" text-anchor="middle" font-size="10" fill="#475569">自動執行與除錯</text>
+          <path d="M432 60 H456" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="460" y="32" width="116" height="56" rx="10" fill="#faf5ff" stroke="#a855f7"/>
+          <text x="518" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#6b21a8">4. 瀏覽器驗證</text>
+          <text x="518" y="74" text-anchor="middle" font-size="10" fill="#475569">操作檢查與截圖</text>
+          <path d="M580 60 H604" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="608" y="32" width="58" height="56" rx="10" fill="#0f172a"/>
+          <text x="637" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">完成</text>
+        </svg>
+        <h4>一、什麼是自動 Coding（Agentic Development）？</h4>
+        <ul>
+          <li><strong>1. 自然語言需求 → 自動規劃：</strong>Agent 分析專案結構並產出實作計畫。</li>
+          <li><strong>2. 跨檔案自動撰寫與修改：</strong>自動建立或編輯多個前後端檔案。</li>
+          <li><strong>3. 終端機自動執行與除錯：</strong>依權限執行測試與伺服器，遇錯自行判讀 Log 修正。</li>
+          <li><strong>4. 內建瀏覽器自動驗證：</strong>自動開啟網頁點擊與視覺檢查，並提供 Diff 審查。</li>
+        </ul>`,
+        primaryLinkLabel: 'Google Developers', primaryLinkUrl: 'https://me.developers.google.com/',
+        secondaryLinkLabel: 'YouTube 教學影片', secondaryLinkUrl: 'https://www.youtube.com/results?search_query=Google+Antigravity+IDE+tutorial'
+      },
+      {
+        id: 'SEC4-02', category: SECTIONS[3], status: '發布',
+        title: 'Antigravity Skills 擴充技能專區（放置路徑與精選清單）',
+        summary: '集中存放與介紹 Antigravity Skills（SKILL.md），讓 AI 具備特定領域 SOP、工具操作與自動化能力。',
+        contentHtml: `<h4>一、什麼是 Antigravity Skills？</h4>
+          <p><strong>Skill</strong> 是以 <code>SKILL.md</code> 為核心的模組化知識與工具包，教導 Antigravity 在特定任務中遵循標準作業流程。</p>
+          <h4>二、Skills 放置與安裝位置</h4>
+          <ul>
+            <li><strong>專案專屬 Skills：</strong>放於 <code>.agent/skills/&lt;skill-name&gt;/SKILL.md</code>。</li>
+            <li><strong>個人全域 Skills：</strong>放於本機 <code>~/.gemini/config/skills/&lt;skill-name&gt;/SKILL.md</code>。</li>
+            <li><strong>Marketplace Plugins：</strong>直接從內建 Marketplace 安裝官方或社群 Plugin。</li>
+          </ul>
+          <h4>三、院內 / 常用 Skills 收錄區</h4>
+          <ul>
+            <li><strong>gsheets：</strong>Google 試算表讀寫與批次處理技能。</li>
+            <li><strong>generative_ui：</strong>產生互動式 HTML 圖表與視覺化介面。</li>
+            <li><strong>antigravity-guide：</strong>Antigravity CLI 與客製化系統指南。</li>
+          </ul>`,
+        primaryLinkLabel: 'antigravity.google', primaryLinkUrl: 'https://antigravity.google/',
+        secondaryLinkLabel: '更新日誌 Changelog', secondaryLinkUrl: 'https://antigravity.google/docs/changelog'
+      },
+      {
+        id: 'SEC4-03', category: SECTIONS[3], status: '發布',
+        title: 'YouTube 入門實作教學與官方 Changelog 更新追蹤',
+        summary: '收錄 Codebasics、Tasia Custode、Teachers Tech 等 YouTube 新手教學，以及 antigravity.google/docs/changelog 最新功能異動。',
+        contentHtml: `<ul>
+          <li><strong>YouTube 新手必看主題：</strong>安裝與免費帳號設定、Agent Manager 介面導覽、Orchestrator 模式從零建置 Web App。</li>
+          <li><strong>官方文件與 Changelog：</strong>可隨時瀏覽 <code>antigravity.google/docs/changelog</code> 或於終端機輸入 <code>/changelog</code> 查看最新功能。</li>
+          <li><strong>自動追蹤：</strong>本區已整合後端定時爬蟲，可自動從 Google for Developers YouTube 頻道抓取最新 Antigravity 影片。</li>
+        </ul>`,
+        primaryLinkLabel: 'YouTube 教學搜尋', primaryLinkUrl: 'https://www.youtube.com/results?search_query=Google+Antigravity+tutorial+for+beginners',
+        secondaryLinkLabel: '官方 Changelog', secondaryLinkUrl: 'https://antigravity.google/docs/changelog'
+      },
+      {
+        id: 'SEC4-04', category: SECTIONS[3], status: '發布',
+        title: 'Google Developers Discover & Codelabs 實作路徑',
+        summary: '彙整 Google Developers Discover 上的 Building with Google Antigravity Codelabs 與官方開發者指南。',
+        contentHtml: `<h4>一、推薦進階學習路線</h4>
+          <table>
+            <thead><tr><th>階段</th><th>學習主題</th><th>實作重點</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. 入門實作</strong></td><td>工作區設定與單一代理開發</td><td>建立專案計畫（Implementation Plan）、審查 Diff 與終端機指令權限。</td></tr>
+              <tr><td><strong>2. 擴充整合</strong></td><td>MCP Server 與自訂 Skills</td><td>撰寫 <code>SKILL.md</code> 規範團隊開發標準，並串接外部資料庫或 API 工具。</td></tr>
+              <tr><td><strong>3. 品質驗證</strong></td><td>Browser Subagent 自動化檢查</td><td>讓代理自動啟動本機伺服器、操作網頁 UI 並截圖回報版面問題。</td></tr>
+            </tbody>
+          </table>
+          <p>本區亦支援後端排程定時從 Google Developers Blog 同步最新 Antigravity 技術文章。</p>`,
+        primaryLinkLabel: 'Developers Discover', primaryLinkUrl: 'https://me.developers.google.com/discover',
+        secondaryLinkLabel: 'Google Developers', secondaryLinkUrl: 'https://me.developers.google.com/'
+      },
+      {
+        id: 'SEC4-05', category: SECTIONS[3], status: '發布',
+        title: 'Antigravity 實戰案例：POS_GEMINI 財產系統與 ASAI 專區建置',
+        summary: '實際展示如何以 Antigravity 規格驅動開發（Spec-Driven），完成財產標籤 OCR、智慧搜尋系統與全院資訊入口。',
+        contentHtml: `<h4>Spec-Driven 開發實戰架構圖</h4>
+          <svg viewBox="0 0 680 104" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
+            <rect x="16" y="24" width="144" height="54" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+            <text x="88" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">SPECIFICATION.md</text>
+            <text x="88" y="64" text-anchor="middle" font-size="10" fill="#475569">規格文件定義需求</text>
+            <path d="M166 51 H192" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="196" y="24" width="150" height="54" rx="10" fill="#0f172a"/>
+            <text x="271" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Antigravity 代理</text>
+            <text x="271" y="64" text-anchor="middle" font-size="10" fill="#cbd5e1">自動建置前後端與測試</text>
+            <path d="M352 51 H378" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="382" y="24" width="144" height="54" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="454" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">FastAPI + Gemma4</text>
+            <text x="454" y="64" text-anchor="middle" font-size="10" fill="#475569">地端 OCR 與智慧搜尋</text>
+            <path d="M532 51 H558" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="562" y="24" width="104" height="54" rx="10" fill="#faf5ff" stroke="#9333ea"/>
+            <text x="614" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#6b21a8">瀏覽器驗證</text>
+            <text x="614" y="64" text-anchor="middle" font-size="10" fill="#475569">自動操作與截圖</text>
+          </svg>
+          <h4>案例一：POS_GEMINI 財產管理與智慧盤點系統</h4>
+          <ul>
+            <li><strong>開發模式：</strong>透過 Antigravity 規劃 <code>SPECIFICATION.md</code> 與多階段任務，由代理自動撰寫 FastAPI 後端、Supabase 資料表與前端介面。</li>
+            <li><strong>AI 整合：</strong>串接地端 <code>gemma-4-31B-it</code> 實現財產標籤多模態 OCR 與全庫自然語言智慧搜尋，並以自動化測試與 Browser Subagent 驗證。</li>
+          </ul>
+          <h4>案例二：ASAI 資源專區入口網</h4>
+          <p>由自然語言需求出發，自動產出 Google Sites 嵌入版、本機 Demo 與 Apps Script 定時爬蟲，並於內建瀏覽器即時預覽與修正版面。</p>`,
+        primaryLinkLabel: 'antigravity.google', primaryLinkUrl: 'https://antigravity.google/',
+        secondaryLinkLabel: '成果簡報資料夾', secondaryLinkUrl: 'https://drive.google.com/drive/folders/1CI_AgbrMOm3YtL67zfq2RuDGZd1D-eoi'
+      },
+      {
+        id: 'SEC5-01', category: SECTIONS[4], status: '發布',
+        title: 'Google AI Studio 與 Gemini API Key 申請及 Python 快速上手',
+        summary: '圖解申請 Gemini API Key（免費層即可原型驗證），並使用官方 google-genai SDK 與 Interactions API 呼叫模型。',
+        contentHtml: `<ol>
+          <li>前往 <strong>Google AI Studio</strong> 點選「Get API key」→「Create API key」（切勿上傳至公開程式庫）。</li>
+          <li>安裝官方 SDK：<code>pip install google-genai</code>。</li>
+          <li>設定環境變數 <code>GEMINI_API_KEY</code>，即可在 Playground 調整 System Instructions、Thinking Level 後點選「Get code」匯出程式碼。</li>
+        </ol>`,
+        primaryLinkLabel: 'Google AI Studio', primaryLinkUrl: 'https://aistudio.google.com/',
+        secondaryLinkLabel: 'Gemini API 文件', secondaryLinkUrl: 'https://ai.google.dev/'
+      },
+      {
+        id: 'SEC5-02', category: SECTIONS[4], status: '發布',
+        title: 'AI Studio Build（Vibe Coding）與 Stream 即時多模態互動',
+        summary: '用自然語言從單一提示詞建置含登入與資料庫的全端／Android 應用，或透過螢幕分享讓 Gemini 即時協助除錯。',
+        contentHtml: `<ul>
+          <li><strong>Build 分頁（Vibe Coding）：</strong>支援一鍵整合 Firebase、Google Sheets 與地圖，快速生成可運行的網頁與 Android 原型。</li>
+          <li><strong>Stream 即時互動：</strong>可共享電腦畫面或視訊鏡頭，讓模型即時觀看操作畫面並提供語音／文字教學與除錯指引。</li>
+          <li><strong>Grounding 與結構化輸出：</strong>支援串接 Google Search 即時查證並輸出標準 JSON 格式。</li>
+        </ul>`,
+        primaryLinkLabel: '開啟 AI Studio', primaryLinkUrl: 'https://aistudio.google.com/',
+        secondaryLinkLabel: 'Developers Discover', secondaryLinkUrl: 'https://me.developers.google.com/discover'
+      },
+      {
+        id: 'SEC5-03', category: SECTIONS[4], status: '發布',
+        title: 'Google Developers Discover：AI 開發工具與最新技術資源',
+        summary: '定期彙整 Google Developers 生態系最新 AI 開發工具、模型更新（Gemini / Gemma）與實作教學（支援自動定時爬取）。',
+        contentHtml: `<h4>常用模型與工具選型對照</h4>
+          <table>
+            <thead><tr><th>模型 / 工具</th><th>適用場景</th><th>特色說明</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Gemini Flash 系列</strong></td><td>日常 API 串接、批次摘要、即時對話</td><td>延遲低、免費層額度高，適合原型開發與大量文件處理。</td></tr>
+              <tr><td><strong>Gemini Pro / Thinking</strong></td><td>複雜推理、長篇研究綜述、程式架構規劃</td><td>支援 1M+ Context 與深度推理模式。</td></tr>
+              <tr><td><strong>地端 Gemma (ASCS)</strong></td><td>機敏公務／研究資料、OCR 與內部搜尋</td><td>部署於院內算力，資料完全不離開中研院網域。</td></tr>
+            </tbody>
+          </table>
+          <p>透過 <strong>Google Developers Discover</strong> 可探索最新 SDK 與代理框架；本區亦支援定時自動爬取最新文章。</p>`,
+        primaryLinkLabel: 'Developers Discover', primaryLinkUrl: 'https://me.developers.google.com/discover',
+        secondaryLinkLabel: 'Google Developers Blog', secondaryLinkUrl: 'https://developers.googleblog.com/'
+      },
+      {
+        id: 'SEC5-04', category: SECTIONS[4], status: '發布',
+        title: 'AI Studio 實戰案例：PDF 結構化數據擷取 & 研究原型建置',
+        summary: '以實際研究與行政場景示範如何運用 Gemini Structured Outputs 擷取論文數據，及透過 Build 快速生成儀器預約原型。',
+        contentHtml: `<h4>案例一：批次論文／實驗報告結構化擷取（JSON Schema）</h4>
+          <p>透過 Google AI Studio 測試 Prompt 並開啟 <strong>Structured Outputs</strong>，將數十頁 PDF 報告自動轉換為標準 JSON 表格（作者、方法、指標、誤差值），直接匯入試算表分析。</p>
+          <h4>案例二：AI Studio Build 快速原型 &amp; Stream 除錯</h4>
+          <ul>
+            <li><strong>Build：</strong>輸入需求即產出整合 Google Sheets 的實驗室儀器預約網頁原型。</li>
+            <li><strong>Stream：</strong>共享螢幕畫面請 Gemini 即時協助排查 Python 資料視覺化腳本錯誤。</li>
+          </ul>`,
+        primaryLinkLabel: '前往 AI Studio', primaryLinkUrl: 'https://aistudio.google.com/',
+        secondaryLinkLabel: 'Developers Discover', secondaryLinkUrl: 'https://me.developers.google.com/discover'
+      },
+      {
+        id: 'SEC5-05', category: SECTIONS[4], status: '發布',
+        title: 'Google Colab 實戰案例：呼叫 Gemini / 地端模型與 A100 GPU 應用',
+        summary: '示範如何在 Colab 安全讀取 Secrets 金鑰，呼叫 Gemini API 批次整理 Drive 論文、串接院內 AS API，或用 A100 跑開源模型。',
+        contentHtml: `<h4>Colab 串接雲端／地端模型架構圖</h4>
+          <svg viewBox="0 0 680 104" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
+            <rect x="16" y="24" width="176" height="54" rx="10" fill="#fefce8" stroke="#eab308"/>
+            <text x="104" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">Colab Secrets &amp; Drive</text>
+            <text x="104" y="64" text-anchor="middle" font-size="10" fill="#475569">安全讀取金鑰 + 掛載 PDF</text>
+            <path d="M198 51 H234" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="238" y="24" width="204" height="54" rx="10" fill="#fae8ff" stroke="#9333ea"/>
+            <text x="340" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#6b21a8">Gemini API / 院內 AS API / A100</text>
+            <text x="340" y="64" text-anchor="middle" font-size="10" fill="#475569">批次推論・結構化擷取・微調</text>
+            <path d="M448 51 H484" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="488" y="24" width="176" height="54" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="576" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">匯出 CSV / 模型權重</text>
+            <text x="576" y="64" text-anchor="middle" font-size="10" fill="#475569">持久化存回 Google Drive</text>
+          </svg>
+          <h4>一、安全讀取 API Key（使用 Colab 左側 Secrets 鑰匙圖示）</h4>
+          <pre><code>from google.colab import userdata, drive
+from google import genai
+
+drive.mount('/content/drive')
+client = genai.Client(api_key=userdata.get('GEMINI_API_KEY'))</code></pre>
+          <h4>二、案例 1：批次萃取 Drive 論文 PDF 並匯出 CSV</h4>
+          <pre><code>import glob, csv
+
+rows = []
+for path in glob.glob('/content/drive/MyDrive/papers/*.pdf'):
+    f = client.files.upload(file=path)
+    res = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=[f, "以繁體中文精簡摘要：1.研究問題 2.方法 3.主要結論"]
+    )
+    rows.append([path.split('/')[-1], res.text])
+
+with open('/content/drive/MyDrive/paper_summary.csv', 'w', newline='', encoding='utf-8-sig') as out:
+    csv.writer(out).writerows([['檔名', '摘要']] + rows)</code></pre>
+          <h4>三、案例 2：在 Colab 呼叫院內 AS API（gemma-4-31B-it）</h4>
+          <p>將 <code>AS_API_KEY</code> 存入 Colab Secrets 後，即可用 <code>requests</code> / <code>httpx</code> 呼叫 <code>https://api.ascs.sinica.edu.tw/v1/chat/completions</code> 進行資料標註或 OCR。</p>
+          <h4>四、案例 3：掛載 A100 GPU 跑 Hugging Face 開源模型</h4>
+          <p>切換「變更執行階段類型 → GPU (A100)」後，安裝 <code>transformers accelerate</code> 即可直接載入開源模型進行視覺／語音推論或 LoRA 微調，結果存回 <code>/content/drive/MyDrive/</code>。</p>`,
+        primaryLinkLabel: '開啟 Google Colab', primaryLinkUrl: 'https://colab.research.google.com/',
+        secondaryLinkLabel: 'AI Studio 取得金鑰', secondaryLinkUrl: 'https://aistudio.google.com/'
+      },
+      {
+        id: 'SEC6-01', category: SECTIONS[5], status: '發布',
+        title: '【2026/11】Gemini in Google Apps Script 全面推出',
+        summary: 'Apps Script 編輯器內建 Gemini 側邊欄，支援以自然語言撰寫、修改與除錯 GWS 自動化腳本。',
+        contentHtml: `<h4>一、功能亮點與編輯器整合</h4>
+          <table>
+            <thead><tr><th>能力項目</th><th>說明</th><th>行政／研究應用</th></tr></thead>
+            <tbody>
+              <tr><td><strong>自然語言生碼</strong></td><td>於編輯器右側 Gemini 面板輸入中文需求即可產出 <code>.gs</code> 腳本</td><td>快速建立試算表寄信、表單通知與資料整理工具</td></tr>
+              <tr><td><strong>自動除錯與解釋</strong></td><td>貼上錯誤訊息或既有程式碼，請 Gemini 說明邏輯與修復</td><td>接手前人留下的舊腳本時大幅降低維護成本</td></tr>
+            </tbody>
+          </table>
+          <h4>二、3 步驟上手</h4>
+          <ol>
+            <li>開啟試算表 →「擴充功能」→「Apps Script」，點選右上角 <strong>Gemini 圖示</strong>開啟側邊欄。</li>
+            <li>輸入提示詞（例如：<em>「每天早上 9 點檢查 A 欄到期日，若小於 7 天則用 Gmail 寄信給 B 欄承辦人」</em>）。</li>
+            <li>檢視產出的程式碼 → 點選「插入」→ 儲存並執行授權測試。</li>
+          </ol>`,
+        primaryLinkLabel: 'Workspace Updates', primaryLinkUrl: 'https://workspaceupdates.googleblog.com/',
+        secondaryLinkLabel: 'Google Developers', secondaryLinkUrl: 'https://me.developers.google.com/'
+      },
+      {
+        id: 'SEC6-02', category: SECTIONS[5], status: '發布',
+        title: '【2026/11】Gmail 擴大開放 Gemini 摘要與「幫我寫」功能',
+        summary: '18 歲以上 Workspace 核心用戶全面享有長信件串 AI Overview 重點摘要與 Help me write 草稿輔助。',
+        contentHtml: `<h4>一、核心功能與操作對照</h4>
+          <table>
+            <thead><tr><th>功能名稱</th><th>使用位置</th><th>實務效益</th></tr></thead>
+            <tbody>
+              <tr><td><strong>AI Overview 信件摘要</strong></td><td>開啟超過多封往返的長討論串頂端</td><td>一鍵條列決議事項與待辦重點，無須逐封爬文</td></tr>
+              <tr><td><strong>Help me write（幫我寫）</strong></td><td>寫信視窗下方工具列「筆＋星號」圖示</td><td>輸入簡短要點即可生成正式公文、英文學術邀約或審稿回覆草稿</td></tr>
+              <tr><td><strong>語氣與長度調整</strong></td><td>草稿生成後選單</td><td>支援一鍵轉換為「更正式」、「精簡」或「詳盡」版本</td></tr>
+            </tbody>
+          </table>
+          <h4>二、院內資安提醒</h4>
+          <p>使用院內 <code>@as.edu.tw</code> Workspace 帳號時，信件內容受教育／企業資料保護規範，<strong>不會</strong>被用於訓練公開 AI 模型。</p>`,
+        primaryLinkLabel: 'Workspace Updates', primaryLinkUrl: 'https://workspaceupdates.googleblog.com/'
+      },
+      {
+        id: 'SEC6-03', category: SECTIONS[5], status: '發布',
+        title: '【2026 秋】Gemini 與 Workspace 導入可堆疊「Skills」與 Gemini Notebook',
+        summary: '推出可重複套用的自訂指令 Skills，並將 NotebookLM 更名為 Gemini Notebook 深化 Drive 同步。',
+        contentHtml: `<h4>一、Workspace Skills vs 傳統單次指令</h4>
+          <table>
+            <thead><tr><th>比較項目</th><th>傳統單次 Prompt</th><th>Workspace Skills（新功能）</th></tr></thead>
+            <tbody>
+              <tr><td><strong>重用性</strong></td><td>每次需重新貼上格式與規則</td><td>將常用 SOP 存為 Skill，於對話與應用中一鍵呼叫</td></tr>
+              <tr><td><strong>可堆疊性</strong></td><td>單一長指令難以維護</td><td>支援在同一個任務中疊加多個 Skills（如「公文語氣」＋「雙語摘要」）</td></tr>
+            </tbody>
+          </table>
+          <h4>二、Gemini Notebook（原 NotebookLM）更新重點</h4>
+          <ul>
+            <li><strong>Drive 深度同步：</strong>直接連動 Google Drive 資料夾內的論文與簡報來源。</li>
+            <li><strong>多模態研究輸出：</strong>支援 Deep Research 一鍵匯入來源、Audio Overview 雙人語音摘要及心智圖整理。</li>
+          </ul>
+          <p><em>註：本區未來亦擬邀請中華電信定期提供教育／企業版最新服務異動資訊，並搭配排程爬蟲自動更新。</em></p>`,
+        primaryLinkLabel: 'Workspace Updates', primaryLinkUrl: 'https://workspaceupdates.googleblog.com/',
+        secondaryLinkLabel: 'Google Developers', secondaryLinkUrl: 'https://me.developers.google.com/'
+      },
+      {
+        id: 'SEC7-01', category: SECTIONS[6], status: '發布',
+        title: '【數位學習】古老師研究室 - ChatGPT 系列（第一～三集）',
+        summary: '115 年數位學習專區熱門微學習課程（認證時數 1 小時／集），累計超過 1,500 位同仁選讀。',
+        contentHtml: `<ul>
+          <li><strong>開課日期：</strong>2026/01/01（線上隨選）</li>
+          <li><strong>課程類型：</strong>微學習（認證時數 1 小時）</li>
+          <li><strong>課程內容：</strong>從基礎對話技巧到研究與行政實務應用，適合院內同仁入門自學。</li>
+        </ul>`,
+        primaryLinkLabel: '教材資料夾 1', primaryLinkUrl: 'https://drive.google.com/drive/u/1/folders/1s1UHuvS6GI2seywinlFgJ4ybccnx0bhW',
+        secondaryLinkLabel: '課程總表', secondaryLinkUrl: 'https://docs.google.com/spreadsheets/d/1hutHcI8vwuDpDSTNvg6cd1IKhPKrcyu6fjyg0wf86wE/edit?gid=343873248#gid=343873248'
+      },
+      {
+        id: 'SEC7-02', category: SECTIONS[6], status: '發布',
+        title: '【院內講座】好用必收 AI 工具番外篇：Prompt 密技大公開',
+        summary: '實務分享如何設計精準提示詞（Prompt），提升文件整理、資料分析與行政作業效率。',
+        contentHtml: `<ul>
+          <li><strong>辦理日期：</strong>2025/10/31</li>
+          <li><strong>辦理方式：</strong>院內專題講座（含簡報與範例）</li>
+          <li><strong>教材領取：</strong>可至本處課程教材共享資料夾下載當日投影片。</li>
+        </ul>`,
+        primaryLinkLabel: '教材資料夾 2', primaryLinkUrl: 'https://drive.google.com/drive/u/1/folders/1CI_AgbrMOm3YtL67zfq2RuDGZd1D-eoi',
+        secondaryLinkLabel: '課程總表', secondaryLinkUrl: 'https://docs.google.com/spreadsheets/d/1hutHcI8vwuDpDSTNvg6cd1IKhPKrcyu6fjyg0wf86wE/edit?gid=343873248#gid=343873248'
+      },
+      {
+        id: 'SEC7-03', category: SECTIONS[6], status: '發布',
+        title: '【辦公應用】ChatGPT 輔助 Excel 函數與 Notion AI 實務',
+        summary: '數位學習專區「AI 輔助辦公室應用系列」微學習課程，解決試算表函數與筆記整理痛點。',
+        contentHtml: `<ul>
+          <li><strong>開課時間：</strong>即日起（線上微學習）</li>
+          <li><strong>包含單元：</strong>Excel 問題排除、突破 Excel 功能限制、Notion AI 提升工作效率。</li>
+        </ul>`,
+        primaryLinkLabel: '教材資料夾 1', primaryLinkUrl: 'https://drive.google.com/drive/u/1/folders/1s1UHuvS6GI2seywinlFgJ4ybccnx0bhW'
+      },
+      {
+        id: 'SEC7-04', category: SECTIONS[6], status: '發布',
+        title: '【歷年總覽】本處 AI 課程紀錄、ASAI 用量與教材資料夾',
+        summary: '彙整歷年院內/外 46 場 AI 課程完整清單、教材雲端硬碟及 ASAI 服務統計總表。',
+        contentHtml: `<h4>一、歷年院內 AI 課程辦理成果</h4>
+          <table>
+            <thead><tr><th>年度</th><th>辦理場次</th><th>參與人次</th></tr></thead>
+            <tbody>
+              <tr><td>113 年</td><td>17 場</td><td>1,706 人</td></tr>
+              <tr><td>114 年</td><td>12 場</td><td>1,407 人</td></tr>
+              <tr><td>115 年</td><td>17 場</td><td>2,470 人</td></tr>
+              <tr><td><strong>累計總計</strong></td><td><strong>46 場</strong></td><td><strong>5,583 人</strong></td></tr>
+            </tbody>
+          </table>
+          <h4>二、ASAI 服務平台累計用量</h4>
+          <ul>
+            <li><strong>AS 萬事通互動：</strong>74,554 次｜<strong>AI 助理互動：</strong>12,365 次</li>
+            <li><strong>AI 逐字稿轉檔：</strong>4,135 次（累計錄製 218,716 分鐘、轉出 6,889 萬字）</li>
+          </ul>`,
+        primaryLinkLabel: '課程與用量總表', primaryLinkUrl: 'https://docs.google.com/spreadsheets/d/1hutHcI8vwuDpDSTNvg6cd1IKhPKrcyu6fjyg0wf86wE/edit?gid=343873248#gid=343873248',
+        secondaryLinkLabel: '教材資料夾 2', secondaryLinkUrl: 'https://drive.google.com/drive/u/1/folders/1CI_AgbrMOm3YtL67zfq2RuDGZd1D-eoi'
+      },
+      {
+        id: 'SEC8-01', category: SECTIONS[7], status: '發布',
+        title: 'ASAI Suite 主題套餐（院內落地 AI 服務平台）',
+        summary: '資服處建置之院內落地 AI 服務，透過中研院 SSO 登入即可使用 AI 助理、AS 萬事通與 AI 逐字稿，資料不外流。',
+        contentHtml: `<ul>
+          <li><strong>AI 助理：</strong>輔助公文撰寫、資料摘要、翻譯與日常研究任務。</li>
+          <li><strong>AS 萬事通：</strong>即時查詢院內行政作業、會計、智財與資安等常見規定。</li>
+          <li><strong>AI 逐字稿：</strong>支援多國語言音訊轉文字（單檔上限 200 MB，資料保留 1 個月）。</li>
+          <li><strong>資安特色：</strong>所有推論皆於院內伺服器落地完成，大幅降低機敏資料外洩風險。</li>
+        </ul>`,
+        primaryLinkLabel: '前往 ASAI Suite', primaryLinkUrl: 'https://asai.sinica.edu.tw/'
+      },
+      {
+        id: 'SEC8-02', category: SECTIONS[7], status: '發布',
+        title: 'AS API Console 計算資源申請與 OpenAI 相容串接指南',
+        summary: '提供院內研究與開發人員申請專屬 API Key，串接 ASCS 地端 GPU 託管之開源大型語言模型（如 gemma-4-31B-it）。',
+        contentHtml: `<h4>一、申請與使用規範</h4>
+          <ul>
+            <li><strong>申請對象：</strong>院內研究人員（助研究員及研究助技師級以上）或核准之院內系統。</li>
+            <li><strong>基本規格：</strong>OpenAI 相容介面（<code>/v1/chat/completions</code>），金鑰效期最長 1 年（60 RPM、每日 200 萬 Tokens、3 同時連線）。</li>
+            <li><strong>資安規範：</strong>僅限院內研究與公務系統使用，嚴禁轉供院外平台或公開服務。</li>
+          </ul>
+          <h4>二、環境變數設定範例</h4>
+          <pre style="background:#f1f5f9;padding:10px;border-radius:8px;overflow:auto;"><code>OCR_BASE_URL=https://api.ascs.sinica.edu.tw
+OCR_API_KEY=your_as_api_key_here
+OCR_MODEL=gemma-4-31B-it</code></pre>`,
+        primaryLinkLabel: '開啟 AS API Console', primaryLinkUrl: 'https://api.ascs.sinica.edu.tw/main/'
+      },
+      {
+        id: 'SEC8-03', category: SECTIONS[7], status: '發布',
+        title: '實戰範例（POS_GEMINI）：地端 gemma-4-31B-it 用於 OCR 與智慧搜尋',
+        summary: '展示本處實際系統如何呼叫 AS API 地端 gemma-4-31B-it 模型，完成「財產標籤多模態 OCR」與「自然語言智慧搜尋」。',
+        contentHtml: `<h4>地端 gemma-4-31B-it 院內推論架構圖</h4>
+          <svg viewBox="0 0 680 104" style="width:100%;height:auto;margin-bottom:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
+            <rect x="16" y="24" width="180" height="54" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+            <text x="106" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">標籤照片 / 財產 TSV</text>
+            <text x="106" y="64" text-anchor="middle" font-size="10" fill="#475569">Base64 圖片或精簡表格</text>
+            <path d="M202 51 H238" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="242" y="24" width="200" height="54" rx="10" fill="#0f172a"/>
+            <text x="342" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">院內 AS API (gemma-4-31B-it)</text>
+            <text x="342" y="64" text-anchor="middle" font-size="10" fill="#38bdf8">資料落地院內・完全不外流</text>
+            <path d="M448 51 H484" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="488" y="24" width="176" height="54" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="576" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">結構化 JSON / 匹配 ID</text>
+            <text x="576" y="64" text-anchor="middle" font-size="10" fill="#475569">自動帶入表單與搜尋結果</text>
+          </svg>
+          <h4>範例一：地端多模態 OCR（財產標籤／單據辨識）</h4>
+          <p>透過 OpenAI 相容格式將 Base64 圖片傳給地端 <code>gemma-4-31B-it</code>，設定 <code>temperature: 0.0</code> 取得穩定結構化 JSON：</p>
+          <pre style="background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;font-size:0.82rem;"><code>import httpx
+
+url = "https://api.ascs.sinica.edu.tw/v1/chat/completions"
+headers = {"Authorization": "Bearer YOUR_AS_API_KEY", "Content-Type": "application/json"}
+payload = {
+  "model": "gemma-4-31B-it",
+  "messages": [{
+    "role": "user",
+    "content": [
+      {"type": "text", "text": "請辨識圖片中的設備名稱與財產編號，以 JSON 回傳。"},
+      {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64,..."}}
+    ]
+  }],
+  "temperature": 0.0,
+  "max_tokens": 4096
+}
+resp = httpx.post(url, headers=headers, json=payload, timeout=30.0)
+print(resp.json()["choices"][0]["message"]["content"])</code></pre>
+          <h4>範例二：自然語言智慧搜尋（Full-Inventory NL Search）</h4>
+          <p>將資料表壓縮為精簡 TSV（含短整數 Row ID）送入 <code>gemma-4-31B-it</code>，讓使用者直接以口語搜尋（例如：「找出去年購買的筆電」），由模型回傳符合的 ID 清單與原因，免寫複雜 SQL。</p>`,
+        primaryLinkLabel: '前往 AS API Console', primaryLinkUrl: 'https://api.ascs.sinica.edu.tw/main/',
+        secondaryLinkLabel: '前往 ASAI Suite', secondaryLinkUrl: 'https://asai.sinica.edu.tw/'
+      },
+      {
+        id: 'SEC8-04', category: SECTIONS[7], status: '發布',
+        title: '處內 AI 應用小成果精選（6 項實務分享案例）',
+        summary: '彙整本處同仁於內部成果分享會發表之 6 項 AI 應用：視覺化報表、資安痛點排查、日誌分析、行政 AI 助手與規格驅動開發。',
+        contentHtml: `<h4>處內同仁 AI 實務應用成果一覽（簡報資料夾）</h4>
+          <table>
+            <thead><tr><th>編號</th><th>應用主題</th><th>報告人</th><th>解決痛點與應用亮點</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>AI 驅動視覺化報表平台建置方案</td><td>章美蘭</td><td>以自然語言輔助產出統計圖表與管理報表，縮短跨表彙整時間</td></tr>
+              <tr><td>2</td><td>運用 AI 提升現行業務效率</td><td>蕭炳南</td><td>針對日常行政與系統維運流程導入 AI 輔助，加速文件與資料處理</td></tr>
+              <tr><td>3</td><td>讓 AI 協助你解決資安痛點（含互動 DEMO）</td><td>張宗典</td><td>結合 AI 快速判讀資安弱點與事件處置建議（資料夾內附互動式 HTML DEMO）</td></tr>
+              <tr><td>4</td><td>輔助系統告警、設定與日誌分析</td><td>顏景喆</td><td>利用 LLM 解析大量系統 Log 與設定檔，迅速定位異常告警原因</td></tr>
+              <tr><td>5</td><td>告別行政迷宮！處內專屬「行政 AI 助手」</td><td>張康菁、杜昀儒</td><td>彙整處內行政規定與流程，提供同仁即時問答導引</td></tr>
+              <tr><td>6</td><td>規格驅動的 AI 協作開發</td><td>温子增</td><td>以規格文件（Spec）驅動 AI 代理進行系統開發與測試驗證</td></tr>
+            </tbody>
+          </table>`,
+        primaryLinkLabel: '開啟成果簡報資料夾', primaryLinkUrl: 'https://drive.google.com/drive/folders/1CI_AgbrMOm3YtL67zfq2RuDGZd1D-eoi'
+      }
+    ];
+
+    let allItems = [];
+    let activeFilter = 'ALL';
+
+    function loadItems() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) { try { allItems = JSON.parse(saved); return; } catch (e) {} }
+      allItems = [...SEED_ITEMS];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(allItems));
+    }
+    function saveItems() { localStorage.setItem(STORAGE_KEY, JSON.stringify(allItems)); }
+    function resetDemoData() { localStorage.removeItem(STORAGE_KEY); loadItems(); renderSections(); }
+
+    function renderNav() {
+      const pills = [`<button class="pill ${activeFilter === 'ALL' ? 'active' : ''}" onclick="setFilter('ALL')">全部 8 大區</button>`];
+      SECTIONS.forEach(sec => pills.push(`<button class="pill ${activeFilter === sec ? 'active' : ''}" onclick="setFilter('${sec}')">${escapeHtml(sec)}</button>`));
+      document.getElementById('navPills').innerHTML = pills.join('');
+    }
+    function setFilter(val) { activeFilter = val; renderNav(); renderSections(); }
+
+    function renderSections() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const targetSections = activeFilter === 'ALL' ? SECTIONS : [activeFilter];
+      const htmlParts = [];
+
+      targetSections.forEach((sec, idx) => {
+        const list = allItems.filter(item =>
+          item.status === '發布' && item.category === sec &&
+          (!q || (item.title + ' ' + item.summary + ' ' + item.category).toLowerCase().includes(q))
+        );
+        if (q && list.length === 0) return;
+
+        htmlParts.push(`
+          <section class="sec-block" id="sec-${idx}">
+            <div class="sec-header"><h2 class="sec-title">${escapeHtml(sec)}</h2></div>
+            <div class="grid">
+              ${list.length ? list.map(item => {
+                const m = item.title.match(/^【([^】]+)】(.*)$/);
+                const badge = m ? m[1] : '';
+                const cleanTitle = m ? m[2] : item.title;
+                const badgeCls = badge.includes('個人版') ? 'ed-pro' : (badge.includes('比較') ? 'ed-cmp' : 'ed-edu');
+                return `
+                <article class="card" onclick="openDetail('${escapeHtml(item.id)}')">
+                  <div class="card-cover">
+                    ${item.imageUrl ? `<img src="${escapeHtml(item.imageUrl)}" alt="" />` : getCoverSvg(item.category, item.id)}
+                  </div>
+                  <div class="card-body">
+                    ${badge ? `<span class="edition-pill ${badgeCls}">${escapeHtml(badge)}</span>` : ''}
+                    <h3>${escapeHtml(cleanTitle)}</h3>
+                    <p>${escapeHtml(item.summary)}</p>
+                  </div>
+                  <div class="card-actions" onclick="event.stopPropagation()">
+                    <span class="link-read" onclick="openDetail('${escapeHtml(item.id)}')">閱讀內容 →</span>
+                    ${item.primaryLinkUrl ? `<a class="link-ext" href="${escapeHtml(item.primaryLinkUrl)}" target="_blank" rel="noopener">${escapeHtml(item.primaryLinkLabel || '開啟連結')} ↗</a>` : ''}
+                  </div>
+                </article>`;
+              }).join('') : `<div style="color:#94a3b8;font-size:0.9rem;">此區尚無內容，可由後台新增。</div>`}
+            </div>
+          </section>
+        `);
+      });
+
+      document.getElementById('sectionsContainer').innerHTML = htmlParts.length
+        ? htmlParts.join('')
+        : `<div style="text-align:center;padding:48px;color:#64748b;">找不到符合關鍵字的項目。</div>`;
+    }
+
+    function openDetail(id) {
+      const item = allItems.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('detailContent').innerHTML = `
+        <div style="font-size:0.8rem;font-weight:600;color:#2563eb;margin-bottom:6px;">${escapeHtml(item.category)}</div>
+        <h2 style="margin:0 0 10px;font-size:1.3rem;">${escapeHtml(item.title)}</h2>
+        <p style="color:#475569;margin-bottom:16px;">${escapeHtml(item.summary)}</p>
+        <div class="modal-body">${item.contentHtml || ''}</div>
+        <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;">
+          ${item.primaryLinkUrl ? `<a class="btn-pill btn-pill-fill" href="${escapeHtml(item.primaryLinkUrl)}" target="_blank" rel="noopener">${escapeHtml(item.primaryLinkLabel || '前往連結')} ↗</a>` : ''}
+          ${item.secondaryLinkUrl ? `<a class="btn-pill btn-pill-ghost" href="${escapeHtml(item.secondaryLinkUrl)}" target="_blank" rel="noopener">${escapeHtml(item.secondaryLinkLabel || '相關資源')} ↗</a>` : ''}
+        </div>
+      `;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function openAdminModal() { renderAdminTable(); document.getElementById('adminModal').classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function switchAdminTab(tab, btn) {
+      document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('addForm').style.display = tab === 'add' ? 'block' : 'none';
+      document.getElementById('managePane').style.display = tab === 'manage' ? 'block' : 'none';
+      if (tab === 'manage') renderAdminTable();
+    }
+
+    function renderAdminTable() {
+      document.getElementById('adminTableBody').innerHTML = allItems.map((item, idx) => `
+        <tr>
+          <td>${escapeHtml(item.category.split(' ')[0])}</td>
+          <td>${escapeHtml(item.title)}</td>
+          <td>${escapeHtml(item.status)}</td>
+          <td style="white-space:nowrap;">
+            <button class="text-btn" onclick="toggleStatus(${idx})">${item.status === '發布' ? '下架' : '發布'}</button>
+            <button class="text-btn" style="color:#dc2626;margin-left:8px;" onclick="removeItem(${idx})">刪除</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function submitNewItem(e) {
+      e.preventDefault();
+      allItems.push({
+        id: 'ITEM-' + Date.now(),
+        category: document.getElementById('fCategory').value,
+        title: document.getElementById('fTitle').value,
+        summary: document.getElementById('fSummary').value,
+        imageUrl: document.getElementById('fImageUrl').value,
+        contentHtml: document.getElementById('fContent').value,
+        primaryLinkLabel: document.getElementById('fLink1Label').value,
+        primaryLinkUrl: document.getElementById('fLink1Url').value,
+        secondaryLinkLabel: document.getElementById('fLink2Label').value,
+        secondaryLinkUrl: document.getElementById('fLink2Url').value,
+        status: '發布'
+      });
+      saveItems(); document.getElementById('addForm').reset(); closeModal('adminModal'); renderSections();
+    }
+
+    function toggleStatus(idx) {
+      allItems[idx].status = allItems[idx].status === '發布' ? '草稿' : '發布';
+      saveItems(); renderAdminTable(); renderSections();
+    }
+    function removeItem(idx) {
+      if (!confirm('確定要刪除此則資訊？')) return;
+      allItems.splice(idx, 1); saveItems(); renderAdminTable(); renderSections();
+    }
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+
+    loadItems();
+    document.getElementById('fCategory').innerHTML = SECTIONS.map(s => `<option value="${s}">${s}</option>`).join('');
+    renderNav();
+    renderSections();
+  </script>
+</body>
+</html>
