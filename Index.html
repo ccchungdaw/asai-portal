@@ -256,7 +256,7 @@
       '8. 最新功能與更新情報'
     ];
     let allItems = [];
-    let activeFilter = 'ALL';
+    let activeFilter = SECTIONS[0];
 
     function getCoverSvg(category, id) {
       if (id === 'SEC4-02') {
@@ -309,7 +309,7 @@
     }
 
     function renderNav() {
-      const pills = [`<button class="pill ${activeFilter === 'ALL' ? 'active' : ''}" onclick="setFilter('ALL')">全部 8 大區</button>`];
+      const pills = [];
       SECTIONS.forEach((sec, idx) => {
         const ic = getSecIcon(idx);
         pills.push(`<button class="pill ${activeFilter === sec ? 'active' : ''}" onclick="setFilter('${sec}')">${ic.html}${escapeHtml(sec)}</button>`);
@@ -320,7 +320,7 @@
 
     function renderSections() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const targetSections = activeFilter === 'ALL' ? SECTIONS : [activeFilter];
+      const targetSections = q ? SECTIONS : [activeFilter];
       const htmlParts = [];
 
       targetSections.forEach((sec, idx) => {

@@ -1408,7 +1408,7 @@ print(resp.json()["choices"][0]["message"]["content"])</code></pre>
     ];
 
     let allItems = [];
-    let activeFilter = 'ALL';
+    let activeFilter = SECTIONS[0];
 
     function loadItems() {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -1435,7 +1435,7 @@ print(resp.json()["choices"][0]["message"]["content"])</code></pre>
     }
 
     function renderNav() {
-      const pills = [`<button class="pill ${activeFilter === 'ALL' ? 'active' : ''}" onclick="setFilter('ALL')">全部 8 大區</button>`];
+      const pills = [];
       SECTIONS.forEach((sec, idx) => {
         const ic = getSecIcon(idx);
         pills.push(`<button class="pill ${activeFilter === sec ? 'active' : ''}" onclick="setFilter('${sec}')">${ic.html}${escapeHtml(sec)}</button>`);
@@ -1446,7 +1446,7 @@ print(resp.json()["choices"][0]["message"]["content"])</code></pre>
 
     function renderSections() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const targetSections = activeFilter === 'ALL' ? SECTIONS : [activeFilter];
+      const targetSections = q ? SECTIONS : [activeFilter];
       const htmlParts = [];
 
       targetSections.forEach((sec, idx) => {
