@@ -51,17 +51,24 @@
 
     .nav-bar {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(248, 249, 251, 0.9); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border); padding: 10px 24px;
+      background: rgba(238, 242, 246, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.12); padding: 12px 24px 0;
     }
-    .pills { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+    .pills { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 6px; }
     .pill {
-      white-space: nowrap; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(15, 23, 42, 0.08);
-      background: #ffffff; color: var(--ink-soft); font-size: 0.83rem; font-weight: 500; cursor: pointer;
+      white-space: nowrap; padding: 8px 14px; border-radius: 10px 10px 0 0;
+      border: 1px solid rgba(15, 23, 42, 0.09); border-bottom: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.65); color: var(--ink-soft); font-size: 0.83rem; font-weight: 500; cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
+      position: relative;
     }
-    .pill:hover { color: var(--ink); border-color: rgba(37, 99, 235, 0.3); }
-    .pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .pill:hover { background: rgba(255, 255, 255, 0.95); color: var(--ink); border-color: rgba(37, 99, 235, 0.25); border-bottom-color: transparent; }
+    .pill.active {
+      background: var(--bg); color: var(--accent); font-weight: 700;
+      border: 1px solid rgba(15, 23, 42, 0.14); border-top: 3px solid var(--accent); border-bottom: 1px solid var(--bg);
+      margin-bottom: -1px; padding: 9px 14px 10px; z-index: 2;
+      box-shadow: 0 -2px 8px rgba(15, 23, 42, 0.04);
+    }
 
     .main { max-width: 1120px; margin: 28px auto 64px; padding: 0 24px; }
     .sec-block { margin-bottom: 46px; scroll-margin-top: 96px; }
